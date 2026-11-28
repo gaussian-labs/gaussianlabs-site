@@ -934,12 +934,12 @@
           <li><a href="#scanner">Agent RCE Scan</a></li>
           <li><a href="#runtime">Envoy Sidecar</a></li>
           <li><a href="#pricing">Pricing</a></li>
-          <li><a href="https://tony-stark2025.github.io/piton/" target="_blank" rel="noopener">Docs</a></li>
+          <li><a href="https://gaussian-labs.github.io/piton/" target="_blank" rel="noopener">Docs</a></li>
         </ul>
       </nav>
       <div class="nav-actions">
         <a href="https://pypi.org/project/piton-cli/" target="_blank" rel="noopener" class="btn btn-ghost">PyPI</a>
-        <a href="https://github.com/Tony-Stark2025/piton" target="_blank" rel="noopener" class="btn btn-ink">View on GitHub</a>
+        <a href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener" class="btn btn-ink">View on GitHub</a>
       </div>
     </div>
   </header>
@@ -949,7 +949,7 @@
       <div class="container">
         <div class="hero-top">
           <div class="kicker">
-            <span class="kicker-live">Piton v0.4.3 Live on PyPI &amp; GHCR</span>
+            <span class="kicker-live">Piton v0.5.0 Live on PyPI &amp; GHCR</span>
             <span class="kicker-sep">/</span>
             <span>MIT Open Source &middot; Gaussian Labs</span>
           </div>
@@ -958,8 +958,8 @@
             Don't wrap your agents in a probabilistic prompt firewall. Piton hammers deterministic split SHA-256 pins into every MCP tool, catches Claude Code and Cursor hook RCE in CI, and scales to shadow replay (<code>CEL</code>/<code>Cedar</code>) and a static Go Envoy v3 <code>ext_proc</code> sidecar.
           </p>
           <div class="hero-cta-row">
-            <a href="https://github.com/Tony-Stark2025/piton" target="_blank" rel="noopener" class="btn btn-ink btn-lg">Star &amp; Install on GitHub</a>
-            <a href="https://github.com/Tony-Stark2025/piton-vuln-demo" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Try Vulnerable Demo Repo</a>
+            <a href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener" class="btn btn-ink btn-lg">Star &amp; Install on GitHub</a>
+            <a href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener" class="btn btn-outline btn-lg">Try Vulnerable Demo Repo</a>
             <a href="https://pypi.org/project/piton-cli/" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">PyPI: piton-cli &rarr;</a>
           </div>
         </div>
@@ -975,7 +975,7 @@
             </div>
             <div class="wb-status" id="sim-status">
               <span class="wb-dot"></span>
-              <span>PITON v0.4.3 &middot; 2 RUNTIME DEPS</span>
+              <span>PITON v0.5.0 &middot; 2 RUNTIME DEPS</span>
             </div>
           </div>
 
@@ -990,7 +990,7 @@
 <span class="c-a">$</span> uvx piton-cli scan --repo .
 
 <span class="c-c"># 2. Watch Piton catch 8 CRITICAL/HIGH attacks in 100ms on our intentionally poisoned demo repo</span>
-<span class="c-a">$</span> git clone https://github.com/Tony-Stark2025/piton-vuln-demo.git &amp;&amp; uvx piton-cli scan --repo piton-vuln-demo
+<span class="c-a">$</span> git clone https://github.com/gaussian-labs/piton-vuln-demo.git &amp;&amp; uvx piton-cli scan --repo piton-vuln-demo
 
 <span class="c-c"># 3. Pin trusted MCP servers with split SHA-256 hashes (use --manifest for offline pinning)</span>
 <span class="c-a">$</span> piton init --repo . --probe
@@ -1009,7 +1009,7 @@
               </div>
               <pre id="yaml-code"><span class="c-c"># Fails PRs on third-party MCP rug pulls, schema drift, tool shadowing, and Claude/Cursor hook RCE</span>
 - <span class="c-k">name:</span> <span class="c-v">Piton — AI Agent Supply-Chain &amp; MCP Lockfile Gate</span>
-  <span class="c-k">uses:</span> <span class="c-v">Tony-Stark2025/piton@v0.4.3</span>
+  <span class="c-k">uses:</span> <span class="c-v">gaussian-labs/piton@v0.5.0</span>
   <span class="c-k">with:</span>
     <span class="c-k">scan-only:</span> <span class="c-v">"true"</span> <span class="c-c"># or probe: "true" / manifest: observed_tools.json</span></pre>
             </div>
@@ -1022,11 +1022,11 @@
                 <span class="wb-code-label">Public GHCR multi-arch distroless image (linux/amd64, linux/arm64)</span>
                 <button type="button" class="wb-chip" data-copy="sidecar-code">Copy Helm command</button>
               </div>
-              <pre id="sidecar-code"><span class="c-a">$</span> docker pull ghcr.io/tony-stark2025/piton-sidecar:0.4.3
+              <pre id="sidecar-code"><span class="c-a">$</span> docker pull ghcr.io/gaussian-labs/piton-sidecar:0.5.0
 
 <span class="c-a">$</span> helm install piton-sidecar ./deploy/helm/piton-sidecar \
-    --set image.repository=ghcr.io/tony-stark2025/piton-sidecar \
-    --set image.tag=0.4.3 \
+    --set image.repository=ghcr.io/gaussian-labs/piton-sidecar \
+    --set image.tag=0.5.0 \
     --set envoyGateway.enabled=true \
     --set controlPlane.collectorUrl=http://piton-control-plane:8090</pre>
             </div>
@@ -1036,8 +1036,8 @@
           <div class="wb-panel" id="panel-demo">
             <div class="wb-code-wrap">
               <div class="wb-code-top">
-                <span class="wb-code-label">Actual CLI output on Tony-Stark2025/piton-vuln-demo &middot; exit 1 &middot; 100% local, zero egress</span>
-                <a href="https://github.com/Tony-Stark2025/piton-vuln-demo" target="_blank" rel="noopener" class="wb-chip">Inspect demo repo &rarr;</a>
+                <span class="wb-code-label">Actual CLI output on gaussian-labs/piton-vuln-demo &middot; exit 1 &middot; 100% local, zero egress</span>
+                <a href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener" class="wb-chip">Inspect demo repo &rarr;</a>
               </div>
               <pre id="demo-code"><span class="c-a">$</span> uvx piton-cli scan --repo piton-vuln-demo
 
@@ -1180,7 +1180,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
           <ul class="fact-list">
             <li>Full JSONC parser for <code>.vscode/tasks.json</code> comments and trailing commas.</li>
             <li>Calibrated rule linting so benign docs like "Never commit <code>.env</code>" never false-positive.</li>
-            <li>Zero-config drop-in via <code>Tony-Stark2025/piton@v0.4.3</code> GitHub Action.</li>
+            <li>Zero-config drop-in via <code>gaussian-labs/piton@v0.5.0</code> GitHub Action.</li>
           </ul>
         </div>
       </div>
@@ -1204,7 +1204,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
             <p>Records PII-tokenized traces (<code>alice@acme.com</code> &rarr; <code>tok_8f1a@acme.com</code>) or ingests OpenTelemetry JSONL spans to prove 0% false blocks before exporting CEL or Cedar policies.</p>
           </div>
           <div class="col-item">
-            <span class="col-code">ghcr.io/tony-stark2025/piton-sidecar</span>
+            <span class="col-code">ghcr.io/gaussian-labs/piton-sidecar</span>
             <h3>Go Envoy v3 ext_proc Sidecar</h3>
             <p>Static distroless Go binary enforcing live <code>tools/list</code> rug-pull pins (<code>BodyMutation -32001</code>), RS256/ES256 OIDC JWKS + RFC 8693 OBO, response projection, and sliding-window secret scrubbing.</p>
           </div>
@@ -1232,7 +1232,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
                 <th>Capability</th>
                 <th>Probabilistic Prompt Firewall</th>
                 <th>Naive Single-Hash Pinning</th>
-                <th class="hi">Piton v0.4.3</th>
+                <th class="hi">Piton v0.5.0</th>
               </tr>
             </thead>
             <tbody>
@@ -1282,13 +1282,13 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
               <h3>CLI, Action &amp; Sidecar</h3>
               <div class="tier-price">$0 <span>/ forever</span></div>
               <ul class="tier-list">
-                <li><code>uvx piton-cli</code> &amp; <code>Tony-Stark2025/piton@v0.4.3</code></li>
+                <li><code>uvx piton-cli</code> &amp; <code>gaussian-labs/piton@v0.5.0</code></li>
                 <li>Split-hash MCP lockfiles &amp; STDIO wrapper</li>
                 <li>Shadow replay &rarr; CEL &amp; Cedar export</li>
                 <li>Distroless Go Envoy v3 <code>ext_proc</code> image</li>
               </ul>
             </div>
-            <a href="https://github.com/Tony-Stark2025/piton" target="_blank" rel="noopener" class="btn btn-outline">Get Started on GitHub</a>
+            <a href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener" class="btn btn-outline">Get Started on GitHub</a>
           </div>
 
           <div class="tier primary">
@@ -1327,12 +1327,12 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
 
   <footer>
     <div class="container footer-row">
-      <div><strong>Gaussian Labs</strong> &mdash; Piton v0.4.3 (MIT)</div>
+      <div><strong>Gaussian Labs</strong> &mdash; Piton v0.5.0 (MIT)</div>
       <ul class="footer-links">
-        <li><a href="https://github.com/Tony-Stark2025/piton" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://pypi.org/project/piton-cli/" target="_blank" rel="noopener">PyPI</a></li>
-        <li><a href="https://tony-stark2025.github.io/piton/" target="_blank" rel="noopener">Docs</a></li>
-        <li><a href="https://github.com/Tony-Stark2025/piton-vuln-demo" target="_blank" rel="noopener">Vuln Demo</a></li>
+        <li><a href="https://gaussian-labs.github.io/piton/" target="_blank" rel="noopener">Docs</a></li>
+        <li><a href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener">Vuln Demo</a></li>
         <li><a href="mailto:bright@gaussianlabs.dev">bright@gaussianlabs.dev</a></li>
       </ul>
     </div>
