@@ -17,6 +17,7 @@ Gaussian Labs builds **Piton** (`v0.5.0`, MIT-licensed), an open-source supply-c
 ## Links
 
 - Website: https://www.gaussianlabs.dev/
+- Research Report (Late 2026): https://www.gaussianlabs.dev/research/state-of-mcp-2026
 - GitHub Repository: https://github.com/gaussian-labs/piton
 - PyPI Package (`piton-cli`): https://pypi.org/project/piton-cli/
 - Documentation: https://gaussian-labs.github.io/piton/
