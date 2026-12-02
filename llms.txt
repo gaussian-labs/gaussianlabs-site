@@ -4,21 +4,22 @@
 
 ## Overview
 
-Gaussian Labs builds **Piton** (`v0.5.0`, MIT-licensed), an open-source supply-chain security layer for AI coding agents and production MCP fleets. Instead of wrapping agents in probabilistic prompt firewalls, Piton enforces deterministic cryptographic pins, static config linting, offline shadow replay, and wire-speed Envoy enforcement.
+Gaussian Labs builds **Piton** (`v0.5.1`, MIT-licensed), an open-source supply-chain security layer for AI coding agents and production MCP fleets. Instead of wrapping agents in probabilistic prompt firewalls, Piton enforces deterministic cryptographic pins, static config linting, offline shadow replay, and wire-speed Envoy enforcement.
 
-## Core Capabilities (Piton v0.5.0)
+## Core Capabilities (Piton v0.5.1)
 
 - **Split-Hash MCP Lockfiles (`piton.lock`)**: Separates every MCP tool pin into a machine contract hash (`structural_sha256` over `inputSchema`) and a prose hash (`description_sha256`). Hard-blocks silent schema parameter injection everywhere and third-party description rug pulls, while keeping internal docstring edits warning-only unless poisoning lint triggers.
-- **Coding-Agent Hook & Config RCE Linter (`uvx piton-cli scan`)**: Slim 2-dependency Python CLI (`pydantic` + `pyyaml`, zero LLM API keys, zero egress) that scans `.claude/settings.json` (`curl | sh` hooks, `Bash(*)` wildcards), `.vscode/tasks.json` (JSONC `folderOpen` autorun), `.mcp.json` (malicious STDIO credential exfiltration), and `.cursor/rules` (bidi/zero-width Unicode smuggling and covert prompt overrides) in under 100ms.
-- **Shadow-to-Enforce Replay (`piton replay --export cel|cedar`)**: Records PII-tokenized traces or ingests OpenTelemetry JSONL spans offline to verify zero false blocks before exporting calibrated `CEL` or `Cedar` policies.
-- **Go Envoy v3 `ext_proc` Sidecar & Control Plane**: Multi-arch distroless Go image (`ghcr.io/gaussian-labs/piton-sidecar:0.5.0`) providing live `tools/list` rug-pull blocking (`BodyMutation -32001`), RS256/ES256 OIDC JWKS + RFC 8693 OBO, response projection, secret scrubbing, and Slack/Web MRTR approval workflows.
-- **CI Integration**: Drop-in GitHub Action (`gaussian-labs/piton@v0.5.0`) for pull-request gating.
+- **Coding-Agent Hook & Config RCE Linter (`uvx piton-cli scan`)**: Slim 2-dependency Python CLI (`pydantic` + `pyyaml`, zero LLM API keys, zero egress) that scans `.claude/settings.json` (`curl | sh` hooks, `Bash(*)` wildcards), `.vscode/tasks.json` (JSONC `folderOpen` autorun), `.mcp.json` (malicious STDIO credential exfiltration), and `.cursor/rules` (bidi/zero-width Unicode smuggling and covert prompt overrides), with OASIS SARIF v2.1.0 output (`--format sarif`).
+- **Shadow-to-Enforce Replay & IDE Exporters (`piton replay` / `piton export`)**: Records PII-tokenized traces or ingests OpenTelemetry JSONL spans offline to verify zero false blocks against historical traces before exporting calibrated `CEL` (Solo.io `agentgateway`), `Cedar` (Stacklok ToolHive / AWS AgentCore), Claude Code `managed-mcp.json`, or Cursor enterprise allowlists.
+- **Go Envoy v3 `ext_proc` Sidecar & Control Plane**: Multi-arch distroless Go image (`ghcr.io/gaussian-labs/piton-sidecar:0.5.1`) providing live `tools/list` rug-pull blocking (`BodyMutation -32001`), RS256/ES256 OIDC JWKS + RFC 8693 OBO, response projection, secret scrubbing, and Slack/Web MRTR approval workflows.
+- **CI Integration**: Drop-in GitHub Action (`gaussian-labs/piton@v0.5.1`) published on the GitHub Actions Marketplace for pull-request gating and SARIF Code Scanning upload.
 
 ## Links
 
 - Website: https://www.gaussianlabs.dev/
 - Research Report (Late 2026): https://www.gaussianlabs.dev/research/state-of-mcp-2026
 - GitHub Repository: https://github.com/gaussian-labs/piton
+- GitHub Actions Marketplace: https://github.com/marketplace/actions/piton-mcp-lockfile-ai-agent-supply-chain-gate
 - PyPI Package (`piton-cli`): https://pypi.org/project/piton-cli/
 - Documentation: https://gaussian-labs.github.io/piton/
 - Vulnerable Demo Repository: https://github.com/gaussian-labs/piton-vuln-demo
