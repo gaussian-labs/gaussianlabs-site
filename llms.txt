@@ -1,6 +1,6 @@
 # Gaussian Labs — Piton
 
-> Deterministic lockfile, supply-chain firewall, and Envoy runtime sidecar for Model Context Protocol (MCP) servers and AI coding agents (`Claude Code`, `Cursor`, `OpenCode`).
+> Deterministic split-hash lockfile, coding-agent RCE linter, and OTel-to-Policy compiler (`CEL`, `Cedar`, Claude Code / Cursor allowlists) for Model Context Protocol (MCP) servers and AI agents.
 
 ## Overview
 

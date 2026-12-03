@@ -921,6 +921,7 @@
       .container { padding: 0 1.15rem; }
       .nav-bar { gap: 0.75rem; }
       .brand-by { display: none; }
+      .nav-actions .btn-ghost { display: none; }
       .nav-actions .btn { padding: 0.48rem 0.78rem; font-size: 0.82rem; }
     }
   </style>
@@ -998,10 +999,10 @@
 <span class="c-a">$</span> git clone https://github.com/gaussian-labs/piton-vuln-demo.git &amp;&amp; uvx piton-cli scan --repo piton-vuln-demo
 
 <span class="c-c"># 3. Pin trusted MCP servers with split SHA-256 hashes (use --manifest for offline pinning)</span>
-<span class="c-a">$</span> piton init --repo . --probe
+<span class="c-a">$</span> uvx piton-cli init --repo . --probe
 
 <span class="c-c"># 4. Wrap any local STDIO MCP server in Cursor or Claude Code to block live rug pulls</span>
-<span class="c-a">$</span> piton wrap --enforce --server github -- npx -y @modelcontextprotocol/server-github</pre>
+<span class="c-a">$</span> uvx piton-cli wrap --enforce --traces "" --server github -- npx -y @modelcontextprotocol/server-github</pre>
             </div>
           </div>
 
@@ -1029,11 +1030,11 @@
                 <button type="button" class="wb-chip" data-copy="sidecar-code">Copy commands</button>
               </div>
               <pre id="sidecar-code"><span class="c-c"># 1. Replay PII-tokenized OTel traces offline and compile least-privilege CEL (Solo.io / Envoy)</span>
-<span class="c-a">$</span> piton replay --config piton.yaml --traces .piton/traces.jsonl --export cel &gt; agentgateway.cel
+<span class="c-a">$</span> uvx piton-cli replay --config piton.yaml --traces .piton/traces.jsonl --export cel &gt; agentgateway-cel-policies.yaml
 
 <span class="c-c"># 2. Export Cedar (AWS Bedrock AgentCore) or Claude Code / Cursor allowlists from piton.lock</span>
-<span class="c-a">$</span> piton export --format cedar --output agentcore.cedar
-<span class="c-a">$</span> piton export --format claude-managed-mcp --output managed-mcp.json
+<span class="c-a">$</span> uvx piton-cli export --format cedar --output agentcore.cedar
+<span class="c-a">$</span> uvx piton-cli export --format claude-managed-mcp --output managed-mcp.json
 
 <span class="c-c"># Optional reference Envoy v3 ext_proc adapter (multi-arch distroless GHCR image):</span>
 <span class="c-a">$</span> docker pull ghcr.io/gaussian-labs/piton-sidecar:0.5.1</pre>
@@ -1214,12 +1215,12 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
           <div class="col-item">
             <span class="col-code">piton export --format claude-managed-mcp|cursor-allowlist</span>
             <h3>Cross-IDE &amp; Gateway Targets</h3>
-            <p>Maintain one <code>piton.lock</code> in Git and compile synchronized allowlists for Claude Code (<code>managed-mcp.json</code>), Cursor Enterprise, GitHub Copilot, and K8s admission policies&mdash;no proxy rip-and-replace required.</p>
+            <p>Maintain one <code>piton.lock</code> in Git and compile synchronized policies for Claude Code (<code>managed-mcp.json</code>), Cursor Enterprise allowlists, Solo.io <code>agentgateway</code> / Envoy (<code>CEL</code>), and AWS AgentCore / ToolHive (<code>Cedar</code>)&mdash;no proxy rip-and-replace required.</p>
           </div>
           <div class="col-item">
-            <span class="col-code">Optional Reference Adapter &amp; MRTR</span>
-            <h3>Approvals &amp; Envoy Reference Runtime</h3>
-            <p>Add risk-tiered human approvals (MCP 2026-07-28 MRTR) and signed SOC 2 / EU AI Act audit trails for destructive mutations, plus an optional distroless Go Envoy <code>ext_proc</code> adapter if you don't run a gateway yet.</p>
+            <span class="col-code">Optional Reference Adapter &amp; Approvals</span>
+            <h3>Human-in-the-Loop Approvals &amp; Envoy Runtime</h3>
+            <p>Add risk-tiered human-in-the-loop approvals (MCP 2026-07-28 multi-round-trip requests) and signed audit trails for destructive mutations, plus an optional distroless Go Envoy <code>ext_proc</code> adapter if you don't run a gateway yet.</p>
           </div>
         </div>
       </div>
@@ -1279,18 +1280,18 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
       <div class="container">
         <div style="max-width: 680px;">
           <div class="eyebrow">05 / Open Source &amp; Enterprise</div>
-          <h2>Free forever for open source. Built for multi-agent engineering orgs.</h2>
-          <p class="prose">The Piton CLI, split-hash lockfile, public-repo CI Action, and single-repo policy compiler are MIT-licensed and run 100% inside your own environment with zero data egress.</p>
+          <h2>Free forever for single-repo &amp; CLI workflows. Paid for org-wide fleets.</h2>
+          <p class="prose">The Piton CLI, split-hash lockfile, GitHub Action, and policy compiler are MIT-licensed and run 100% inside your own environment on both public and private repos with zero data egress.</p>
         </div>
 
         <div class="pricing-grid">
           <div class="tier">
             <div>
               <div class="tier-name">Community (MIT)</div>
-              <h3>Developers &amp; Public OSS</h3>
+              <h3>CLI, Action &amp; Policy Compiler</h3>
               <div class="tier-price">$0 <span>/ forever</span></div>
               <ul class="tier-list">
-                <li><code>uvx piton-cli</code> &amp; <code>gaussian-labs/piton@v0.5.1</code> on public repos</li>
+                <li><code>uvx piton-cli</code> &amp; <code>gaussian-labs/piton@v0.5.1</code> (public &amp; private repos)</li>
                 <li>Split-hash <code>piton.lock</code> &amp; local STDIO wrapper</li>
                 <li>Single-repo CEL, Cedar &amp; IDE allowlist export</li>
                 <li>Optional distroless Go Envoy reference image</li>
@@ -1301,13 +1302,13 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
 
           <div class="tier primary">
             <div>
-              <div class="tier-name">Founding Design Partner</div>
-              <h3>Scoped 60-Day Pilot</h3>
-              <div class="tier-price">Founding <span>/ 50% MFN lock</span></div>
+              <div class="tier-name">Design Partner</div>
+              <h3>Scoped 60-Day Paid Pilot</h3>
+              <div class="tier-price">Pilot <span>/ founding rate</span></div>
               <ul class="tier-list">
-                <li>15-min zero-egress Org Snapshot Audit across private repos</li>
-                <li>Private-repo CI &amp; automated pin-drift PR gates</li>
-                <li>Multi-target <code>agentgateway</code>, Envoy, Cedar &amp; IDE bundle sync</li>
+                <li>15-min zero-egress Org Snapshot Audit across your repos</li>
+                <li>Org-wide MCP inventory &amp; automated cross-repo drift PRs</li>
+                <li>Multi-target <code>agentgateway</code>, Envoy, Cedar &amp; IDE policy rollout</li>
                 <li>Direct Slack &amp; engineering channel with the founder</li>
               </ul>
             </div>
@@ -1317,12 +1318,12 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
           <div class="tier">
             <div>
               <div class="tier-name">Enterprise</div>
-              <h3>Fleet Governance &amp; Compliance</h3>
-              <div class="tier-price">Custom <span>/ per seat</span></div>
+              <h3>Fleet Control Plane &amp; Compliance</h3>
+              <div class="tier-price">Custom <span>/ annual</span></div>
               <ul class="tier-list">
                 <li>Self-hosted runners (GHES, ARC, GitLab) &amp; air-gapped VPC builds</li>
-                <li>Fleet dev-machine MCP inventory &amp; real-time SIEM export</li>
-                <li>Slack MRTR approvals &amp; signed SOC 2 / EU AI Act evidence packs</li>
+                <li>Centralized fleet MCP drift dashboard &amp; SIEM export</li>
+                <li>Slack human-in-the-loop approvals &amp; signed audit bundles</li>
                 <li>Dedicated SLA &amp; security architecture review</li>
               </ul>
             </div>
