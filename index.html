@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Piton — Lockfile &amp; Supply-Chain Firewall for AI Agents | Gaussian Labs</title>
-  <meta name="description" content="Deterministic split-hash MCP lockfiles, Claude Code &amp; Cursor hook RCE linting, shadow replay to CEL/Cedar, and a Go Envoy v3 ext_proc sidecar. Built by Gaussian Labs.">
+  <title>Piton — Lockfile &amp; Policy Compiler for MCP &amp; AI Agents | Gaussian Labs</title>
+  <meta name="description" content="Deterministic split-hash MCP lockfiles, sub-100ms coding-agent RCE linting, and OTel shadow replay compiling least-privilege CEL, Cedar, and IDE allowlists.">
   <link rel="canonical" href="https://www.gaussianlabs.dev/">
 
   <!-- OpenGraph / Social Preview -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gaussian Labs">
   <meta property="og:url" content="https://www.gaussianlabs.dev/">
-  <meta property="og:title" content="Piton — The Lockfile for MCP &amp; AI Coding Agents | Gaussian Labs">
-  <meta property="og:description" content="Pin MCP tool schemas and descriptions with split SHA-256 hashes, catch .claude/settings.json hook RCE in CI, and export calibrated CEL/Cedar policies.">
+  <meta property="og:title" content="Piton — Lockfile &amp; Policy Compiler for MCP &amp; AI Agents | Gaussian Labs">
+  <meta property="og:description" content="Pin MCP tool schemas separately from docstrings with split SHA-256 hashes, catch .claude/settings.json hook RCE in CI, and compile calibrated CEL, Cedar, and IDE policies.">
   <meta property="og:image" content="https://www.gaussianlabs.dev/assets/piton-og.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
@@ -20,8 +20,8 @@
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@bladeofshanghai">
-  <meta name="twitter:title" content="Piton — The Lockfile for MCP &amp; AI Coding Agents">
-  <meta name="twitter:description" content="Split SHA-256 MCP lockfiles, coding-agent hook RCE linting, shadow replay to CEL/Cedar, and a Go Envoy v3 ext_proc sidecar. 2 Python deps.">
+  <meta name="twitter:title" content="Piton — Lockfile &amp; Policy Compiler for MCP &amp; AI Agents">
+  <meta name="twitter:description" content="Split SHA-256 MCP lockfiles, coding-agent RCE linting, and OTel shadow replay compiling CEL, Cedar, and IDE allowlists. 2 Python deps, zero egress.">
   <meta name="twitter:image" content="https://www.gaussianlabs.dev/assets/piton-og.png">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0d12'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='700' font-size='14' fill='%23f97316'%3E%3E_%3C/text%3E%3C/svg%3E">
@@ -936,7 +936,7 @@
         <ul>
           <li><a href="#lockfile">Split-Hash Lockfile</a></li>
           <li><a href="#scanner">Agent RCE Scan</a></li>
-          <li><a href="#runtime">Envoy Sidecar</a></li>
+          <li><a href="#runtime">Policy Compiler</a></li>
           <li class="mobile-keep"><a href="/research/state-of-mcp-2026">Research</a></li>
           <li><a href="#pricing">Pricing</a></li>
           <li class="mobile-keep"><a href="https://gaussian-labs.github.io/piton/" target="_blank" rel="noopener">Docs</a></li>
@@ -958,9 +958,9 @@
             <span class="kicker-sep">/</span>
             <span>MIT Open Source &middot; Gaussian Labs</span>
           </div>
-          <h1>The lockfile for MCP &amp; AI coding agents.</h1>
+          <h1>The lockfile &amp; policy compiler for MCP and AI agents.</h1>
           <p class="hero-lead">
-            Don't wrap your agents in a probabilistic prompt firewall. Piton hammers deterministic split SHA-256 pins into every MCP tool, catches Claude Code and Cursor hook RCE in CI, and scales to shadow replay (<code>CEL</code>/<code>Cedar</code>) and a static Go Envoy v3 <code>ext_proc</code> sidecar.
+            Don't wrap your agents in a slow prompt firewall or rip out your existing gateway. Piton pins MCP tool contracts with split SHA-256 hashes, catches Claude Code and Cursor hook RCE in CI under 100ms, and compiles PII-tokenized OTel traces into calibrated <code>CEL</code>, <code>Cedar</code>, and IDE allowlists.
           </p>
           <div class="hero-cta-row">
             <a href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener" class="btn btn-ink btn-lg">Star &amp; Install on GitHub</a>
@@ -975,7 +975,7 @@
             <div class="wb-tabs" role="tablist">
               <button class="wb-tab active" data-tab="cli" role="tab" aria-selected="true" aria-controls="panel-cli">30s CLI Quickstart</button>
               <button class="wb-tab" data-tab="yaml" role="tab" aria-selected="false" aria-controls="panel-yaml">GitHub Action</button>
-              <button class="wb-tab" data-tab="sidecar" role="tab" aria-selected="false" aria-controls="panel-sidecar">Envoy Sidecar &amp; Helm</button>
+              <button class="wb-tab" data-tab="sidecar" role="tab" aria-selected="false" aria-controls="panel-sidecar">Policy Compiler</button>
               <button class="wb-tab" data-tab="demo" role="tab" aria-selected="false" aria-controls="panel-demo">Vuln Demo Output</button>
             </div>
             <div class="wb-status" id="sim-status">
@@ -1021,20 +1021,22 @@
             </div>
           </div>
 
-          <!-- Tab 3: Envoy Sidecar & Helm -->
+          <!-- Tab 3: Policy Compiler (CEL, Cedar, IDE Allowlists) -->
           <div class="wb-panel" id="panel-sidecar" role="tabpanel">
             <div class="wb-code-wrap">
               <div class="wb-code-top">
-                <span class="wb-code-label">Public GHCR multi-arch distroless image (linux/amd64, linux/arm64)</span>
-                <button type="button" class="wb-chip" data-copy="sidecar-code">Copy Helm command</button>
+                <span class="wb-code-label">Compile OTel traces &amp; piton.lock into AWS AgentCore Cedar, Solo.io/Envoy CEL, or IDE MDM</span>
+                <button type="button" class="wb-chip" data-copy="sidecar-code">Copy commands</button>
               </div>
-              <pre id="sidecar-code"><span class="c-a">$</span> docker pull ghcr.io/gaussian-labs/piton-sidecar:0.5.1
+              <pre id="sidecar-code"><span class="c-c"># 1. Replay PII-tokenized OTel traces offline and compile least-privilege CEL (Solo.io / Envoy)</span>
+<span class="c-a">$</span> piton replay --config piton.yaml --traces .piton/traces.jsonl --export cel &gt; agentgateway.cel
 
-<span class="c-a">$</span> helm install piton-sidecar ./deploy/helm/piton-sidecar \
-    --set image.repository=ghcr.io/gaussian-labs/piton-sidecar \
-    --set image.tag=0.5.1 \
-    --set envoyGateway.enabled=true \
-    --set controlPlane.collectorUrl=http://piton-control-plane:8090</pre>
+<span class="c-c"># 2. Export Cedar (AWS Bedrock AgentCore) or Claude Code / Cursor allowlists from piton.lock</span>
+<span class="c-a">$</span> piton export --format cedar --output agentcore.cedar
+<span class="c-a">$</span> piton export --format claude-managed-mcp --output managed-mcp.json
+
+<span class="c-c"># Optional reference Envoy v3 ext_proc adapter (multi-arch distroless GHCR image):</span>
+<span class="c-a">$</span> docker pull ghcr.io/gaussian-labs/piton-sidecar:0.5.1</pre>
             </div>
           </div>
 
@@ -1085,11 +1087,11 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
         </div>
         <div class="spec-cell">
           <div class="spec-num">CEL &amp; Cedar</div>
-          <div class="spec-desc">Replays PII-tokenized traces or OTel spans offline and exports calibrated gateway policies.</div>
+          <div class="spec-desc">Replays PII-tokenized OTel spans offline and compiles least-privilege policies for AWS AgentCore, Solo.io, and Envoy.</div>
         </div>
         <div class="spec-cell">
-          <div class="spec-num">Envoy ext_proc</div>
-          <div class="spec-desc">Static distroless Go sidecar for Kubernetes with live <code>tools/list</code> rug-pull blocking and OIDC OBO.</div>
+          <div class="spec-num">Zero Egress</div>
+          <div class="spec-desc">100% local in your CI runner, laptop, or VPC. Includes an optional distroless Go Envoy <code>ext_proc</code> adapter.</div>
         </div>
       </div>
     </div>
@@ -1186,20 +1188,20 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
           <ul class="fact-list">
             <li>Full JSONC parser for <code>.vscode/tasks.json</code> comments and trailing commas.</li>
             <li>Calibrated rule linting so benign docs like "Never commit <code>.env</code>" never false-positive.</li>
-            <li>Zero-config drop-in via <code>gaussian-labs/piton@v0.5.0</code> GitHub Action.</li>
+            <li>Zero-config drop-in via <code>gaussian-labs/piton@v0.5.1</code> GitHub Action.</li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- Section 3: Shadow Replay + Envoy Sidecar + Control Plane -->
+    <!-- Section 3: Multi-Target Policy Compiler + Optional Reference Adapter -->
     <section class="editorial" id="runtime">
       <div class="container">
-        <div style="max-width: 720px;">
-          <div class="eyebrow">03 / From Laptop to Kubernetes Fleet</div>
-          <h2>Calibrate offline. Enforce at wire speed.</h2>
+        <div style="max-width: 740px;">
+          <div class="eyebrow">03 / Multi-Target Policy Compiler</div>
+          <h2>Compile once from OTel traces. Enforce on the stack you already run.</h2>
           <p class="prose">
-            Start with a single <code>uvx piton-cli scan</code> on your laptop and graduate smoothly to production multi-agent fleets without rewriting policy by hand.
+            Hand-writing least-privilege Cedar, CEL, and IDE MDM rules across heterogeneous agents breaks production. Piton calibrates policies offline from your traces and compiles directly into your existing gateways and developer IDEs.
           </p>
         </div>
 
@@ -1207,17 +1209,17 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
           <div class="col-item">
             <span class="col-code">piton replay --export cel|cedar</span>
             <h3>Shadow-to-Enforce Calibration</h3>
-            <p>Records PII-tokenized traces (<code>alice@acme.com</code> &rarr; <code>tok_8f1a@acme.com</code>) or ingests OpenTelemetry JSONL spans to prove 0% false blocks before exporting CEL or Cedar policies.</p>
+            <p>Ingests PII-tokenized traces (<code>alice@acme.com</code> &rarr; <code>tok_8f1a@acme.com</code>) or OpenTelemetry JSONL spans to prove 0% false blocks before compiling least-privilege CEL (Solo.io <code>agentgateway</code> / Envoy) or Cedar (AWS Bedrock AgentCore) bundles.</p>
           </div>
           <div class="col-item">
-            <span class="col-code">ghcr.io/gaussian-labs/piton-sidecar</span>
-            <h3>Go Envoy v3 ext_proc Sidecar</h3>
-            <p>Static distroless Go binary enforcing live <code>tools/list</code> rug-pull pins (<code>BodyMutation -32001</code>), RS256/ES256 OIDC JWKS + RFC 8693 OBO, response projection, and sliding-window secret scrubbing.</p>
+            <span class="col-code">piton export --format claude-managed-mcp|cursor-allowlist</span>
+            <h3>Cross-IDE &amp; Gateway Targets</h3>
+            <p>Maintain one <code>piton.lock</code> in Git and compile synchronized allowlists for Claude Code (<code>managed-mcp.json</code>), Cursor Enterprise, GitHub Copilot, and K8s admission policies&mdash;no proxy rip-and-replace required.</p>
           </div>
           <div class="col-item">
-            <span class="col-code">piton control-plane</span>
-            <h3>MRTR Approvals &amp; Signed Ledger</h3>
-            <p>Zero-dependency fleet collector with Slack Block Kit &amp; Web UI approval workflows (MCP 2026-07-28 MRTR), Go&harr;Python HMAC chain verification, and signed SOC 2 / EU AI Act exports.</p>
+            <span class="col-code">Optional Reference Adapter &amp; MRTR</span>
+            <h3>Approvals &amp; Envoy Reference Runtime</h3>
+            <p>Add risk-tiered human approvals (MCP 2026-07-28 MRTR) and signed SOC 2 / EU AI Act audit trails for destructive mutations, plus an optional distroless Go Envoy <code>ext_proc</code> adapter if you don't run a gateway yet.</p>
           </div>
         </div>
       </div>
@@ -1238,7 +1240,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
                 <th>Capability</th>
                 <th>Probabilistic Prompt Firewall</th>
                 <th>Naive Single-Hash Pinning</th>
-                <th class="hi">Piton v0.5.0</th>
+                <th class="hi">Piton v0.5.1</th>
               </tr>
             </thead>
             <tbody>
@@ -1258,13 +1260,13 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
                 <td>Policy authoring &amp; tuning</td>
                 <td>Opaque classifier thresholds</td>
                 <td>Hand-written static lists</td>
-                <td class="hi">Shadow replay &rarr; CEL / Cedar export</td>
+                <td class="hi">OTel shadow replay &rarr; CEL / Cedar / IDE</td>
               </tr>
               <tr>
-                <td>Production K8s gateway path</td>
+                <td>Runtime &amp; gateway integration</td>
                 <td>High-latency LLM proxy hop</td>
                 <td>CLI only</td>
-                <td class="hi">Distroless Go Envoy v3 ext_proc sidecar</td>
+                <td class="hi">Compiles to existing gateways (+ optional Envoy adapter)</td>
               </tr>
             </tbody>
           </table>
@@ -1275,23 +1277,23 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
     <!-- Section 5: Adoption / Pricing -->
     <section class="editorial" id="pricing">
       <div class="container">
-        <div style="max-width: 640px;">
+        <div style="max-width: 680px;">
           <div class="eyebrow">05 / Open Source &amp; Enterprise</div>
-          <h2>Free forever for developers. Built for enterprise fleets.</h2>
-          <p class="prose">The Piton CLI, GitHub Action, split-hash lockfile, shadow replay, and Go Envoy sidecar are MIT-licensed and run 100% inside your own environment.</p>
+          <h2>Free forever for open source. Built for multi-agent engineering orgs.</h2>
+          <p class="prose">The Piton CLI, split-hash lockfile, public-repo CI Action, and single-repo policy compiler are MIT-licensed and run 100% inside your own environment with zero data egress.</p>
         </div>
 
         <div class="pricing-grid">
           <div class="tier">
             <div>
-              <div class="tier-name">Open Source (MIT)</div>
-              <h3>CLI, Action &amp; Sidecar</h3>
+              <div class="tier-name">Community (MIT)</div>
+              <h3>Developers &amp; Public OSS</h3>
               <div class="tier-price">$0 <span>/ forever</span></div>
               <ul class="tier-list">
-                <li><code>uvx piton-cli</code> &amp; <code>gaussian-labs/piton@v0.5.0</code></li>
-                <li>Split-hash MCP lockfiles &amp; STDIO wrapper</li>
-                <li>Shadow replay &rarr; CEL &amp; Cedar export</li>
-                <li>Distroless Go Envoy v3 <code>ext_proc</code> image</li>
+                <li><code>uvx piton-cli</code> &amp; <code>gaussian-labs/piton@v0.5.1</code> on public repos</li>
+                <li>Split-hash <code>piton.lock</code> &amp; local STDIO wrapper</li>
+                <li>Single-repo CEL, Cedar &amp; IDE allowlist export</li>
+                <li>Optional distroless Go Envoy reference image</li>
               </ul>
             </div>
             <a href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener" class="btn btn-outline">Get Started on GitHub</a>
@@ -1299,28 +1301,28 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
 
           <div class="tier primary">
             <div>
-              <div class="tier-name">Design Partner</div>
-              <h3>Fleet Governance &amp; Support</h3>
-              <div class="tier-price">$499 <span>/ month</span></div>
+              <div class="tier-name">Founding Design Partner</div>
+              <h3>Scoped 60-Day Pilot</h3>
+              <div class="tier-price">Founding <span>/ 50% MFN lock</span></div>
               <ul class="tier-list">
-                <li>Guided Envoy Gateway &amp; K8s rollout</li>
-                <li>Slack Block Kit MRTR approval bridge</li>
-                <li>Org-wide GitHub Action policy baselines</li>
-                <li>Direct engineering channel with Gaussian Labs</li>
+                <li>15-min zero-egress Org Snapshot Audit across private repos</li>
+                <li>Private-repo CI &amp; automated pin-drift PR gates</li>
+                <li>Multi-target <code>agentgateway</code>, Envoy, Cedar &amp; IDE bundle sync</li>
+                <li>Direct Slack &amp; engineering channel with the founder</li>
               </ul>
             </div>
-            <a href="mailto:bright@gaussianlabs.dev?subject=Piton%20Design%20Partner" class="btn btn-ink">Become a Design Partner</a>
+            <a href="mailto:bright@gaussianlabs.dev?subject=Piton%20Design%20Partner%20Pilot" class="btn btn-ink">Request Design Partner Slot</a>
           </div>
 
           <div class="tier">
             <div>
               <div class="tier-name">Enterprise</div>
-              <h3>Air-Gapped VPC &amp; Compliance</h3>
-              <div class="tier-price">Custom</div>
+              <h3>Fleet Governance &amp; Compliance</h3>
+              <div class="tier-price">Custom <span>/ per seat</span></div>
               <ul class="tier-list">
-                <li>Air-gapped &amp; private registry builds</li>
-                <li>OIDC JWKS / RFC 8693 OBO integration</li>
-                <li>Signed SOC 2 &amp; EU AI Act audit bundles</li>
+                <li>Self-hosted runners (GHES, ARC, GitLab) &amp; air-gapped VPC builds</li>
+                <li>Fleet dev-machine MCP inventory &amp; real-time SIEM export</li>
+                <li>Slack MRTR approvals &amp; signed SOC 2 / EU AI Act evidence packs</li>
                 <li>Dedicated SLA &amp; security architecture review</li>
               </ul>
             </div>
