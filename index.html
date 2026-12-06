@@ -955,7 +955,7 @@
       <div class="container">
         <div class="hero-top">
           <div class="kicker">
-            <span class="kicker-live">Piton v0.5.4 Live on PyPI, GHCR &amp; GitHub Marketplace</span>
+            <span class="kicker-live">Piton v0.5.5 Live on PyPI, GHCR &amp; GitHub Marketplace</span>
             <span class="kicker-sep">/</span>
             <span>MIT Open Source &middot; 100% Offline &middot; Zero Cloud Egress</span>
           </div>
@@ -981,7 +981,7 @@
             </div>
             <div class="wb-status" id="sim-status">
               <span class="wb-dot"></span>
-              <span>PITON v0.5.4 &middot; 2 RUNTIME DEPS</span>
+              <span>PITON v0.5.5 &middot; 2 RUNTIME DEPS</span>
             </div>
           </div>
 
@@ -1015,7 +1015,7 @@
               </div>
               <pre id="yaml-code"><span class="c-c"># Fails PRs on third-party MCP rug pulls, schema drift, tool shadowing, and Claude/Cursor hook RCE</span>
 - <span class="c-k">name:</span> <span class="c-v">Piton — AI Agent Supply-Chain &amp; MCP Lockfile Gate</span>
-  <span class="c-k">uses:</span> <span class="c-v">gaussian-labs/piton@v0.5.4</span>
+  <span class="c-k">uses:</span> <span class="c-v">gaussian-labs/piton@v0.5.5</span>
   <span class="c-k">with:</span>
     <span class="c-k">scan-only:</span> <span class="c-v">"true"</span> <span class="c-c"># or probe: "true" / manifest: observed_tools.json</span>
     <span class="c-k">sarif-file:</span> <span class="c-v">piton.sarif</span></pre>
@@ -1037,7 +1037,7 @@
 <span class="c-a">$</span> uvx piton-cli export --format claude-managed-mcp --output managed-mcp.json
 
 <span class="c-c"># Optional reference Envoy v3 ext_proc adapter (multi-arch distroless GHCR image):</span>
-<span class="c-a">$</span> docker pull ghcr.io/gaussian-labs/piton-sidecar:0.5.4</pre>
+<span class="c-a">$</span> docker pull ghcr.io/gaussian-labs/piton-sidecar:0.5.5</pre>
             </div>
           </div>
 
@@ -1189,7 +1189,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
           <ul class="fact-list">
             <li>Full JSONC parser for <code>.vscode/tasks.json</code> comments and trailing commas.</li>
             <li>Calibrated rule linting so benign docs like "Never commit <code>.env</code>" never false-positive.</li>
-            <li>Zero-config drop-in via <code>gaussian-labs/piton@v0.5.4</code> GitHub Action.</li>
+            <li>Zero-config drop-in via <code>gaussian-labs/piton@v0.5.5</code> GitHub Action.</li>
           </ul>
         </div>
       </div>
@@ -1241,7 +1241,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
                 <th>Dimension</th>
                 <th>snyk-agent-scan v0.7.2</th>
                 <th>Cloud SaaS MCP Proxies</th>
-                <th class="hi">Piton v0.5.4 (MIT)</th>
+                <th class="hi">Piton v0.5.5 (MIT)</th>
               </tr>
             </thead>
             <tbody>
@@ -1297,7 +1297,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
               <h3>CLI, Action &amp; Policy Compiler</h3>
               <div class="tier-price">$0 <span>/ forever</span></div>
               <ul class="tier-list">
-                <li><code>uvx piton-cli</code> &amp; <code>gaussian-labs/piton@v0.5.4</code> (public &amp; private repos)</li>
+                <li><code>uvx piton-cli</code> &amp; <code>gaussian-labs/piton@v0.5.5</code> (public &amp; private repos)</li>
                 <li>Split-hash <code>piton.lock</code> &amp; local STDIO wrapper</li>
                 <li>Single-repo CEL, Cedar &amp; IDE allowlist export</li>
                 <li>Optional distroless Go Envoy reference image</li>
@@ -1342,7 +1342,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
 
   <footer>
     <div class="container footer-row">
-      <div><strong>Gaussian Labs</strong> &mdash; Piton v0.5.4 (MIT) &middot; Zero-Egress Attestation: 0 outbound calls in static scan, auditable source</div>
+      <div><strong>Gaussian Labs</strong> &mdash; Piton v0.5.5 (MIT) &middot; Zero-Egress Attestation: 0 outbound calls in static scan, auditable source</div>
       <ul class="footer-links">
         <li><a href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://github.com/marketplace/actions/piton-mcp-lockfile-ai-agent-supply-chain-gate" target="_blank" rel="noopener">Marketplace</a></li>
