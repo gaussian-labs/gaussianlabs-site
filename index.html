@@ -3,15 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Piton — Lockfile &amp; Policy Compiler for MCP &amp; AI Agents | Gaussian Labs</title>
+  <title>Piton — Lockfile &amp; Policy Compiler for MCP &amp; AI Agents | Piton Security</title>
   <meta name="description" content="Deterministic split-hash MCP lockfiles, sub-100ms coding-agent RCE linting, and OTel shadow replay compiling least-privilege CEL, Cedar, and IDE allowlists.">
   <link rel="canonical" href="https://www.gaussianlabs.dev/">
 
   <!-- OpenGraph / Social Preview -->
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Gaussian Labs">
+  <meta property="og:site_name" content="Piton Security">
   <meta property="og:url" content="https://www.gaussianlabs.dev/">
-  <meta property="og:title" content="Piton — Lockfile &amp; Policy Compiler for MCP &amp; AI Agents | Gaussian Labs">
+  <meta property="og:title" content="Piton — Lockfile &amp; Policy Compiler for MCP &amp; AI Agents | Piton Security">
   <meta property="og:description" content="Pin MCP tool schemas separately from docstrings with split SHA-256 hashes, catch .claude/settings.json hook RCE in CI, and compile calibrated CEL, Cedar, and IDE policies.">
   <meta property="og:image" content="https://www.gaussianlabs.dev/assets/piton-og.png">
   <meta property="og:image:width" content="1280">
@@ -931,7 +931,7 @@
     <div class="container nav-bar">
       <a href="/" class="brand">
         <span class="brand-mark">&gt;_</span>
-        Piton <span class="brand-by">by Gaussian Labs</span>
+        Piton <span class="brand-by">by Piton Security</span>
       </a>
       <nav aria-label="Primary">
         <ul>
@@ -1001,7 +1001,7 @@
 <span class="c-c"># 3. Pin trusted MCP servers with split SHA-256 hashes (use --manifest for offline pinning)</span>
 <span class="c-a">$</span> uvx piton-cli init --repo . --probe
 
-<span class="c-c"># 4. Wrap any local STDIO MCP server in Cursor or Claude Code to block live rug pulls</span>
+<span class="c-c"># 4. Wrap any local STDIO MCP server in Claude Code, Codex, or OpenCode to block live rug pulls</span>
 <span class="c-a">$</span> uvx piton-cli wrap --enforce --traces "" --server github -- npx -y @modelcontextprotocol/server-github</pre>
             </div>
           </div>
@@ -1013,7 +1013,7 @@
                 <span class="wb-code-label">.github/workflows/piton.yml</span>
                 <button type="button" class="wb-chip" data-copy="yaml-code">Copy YAML</button>
               </div>
-              <pre id="yaml-code"><span class="c-c"># Fails PRs on third-party MCP rug pulls, schema drift, tool shadowing, and Claude/Cursor hook RCE</span>
+              <pre id="yaml-code"><span class="c-c"># Fails PRs on third-party MCP rug pulls, schema drift, tool shadowing, and coding-agent hook RCE</span>
 - <span class="c-k">name:</span> <span class="c-v">Piton — AI Agent Supply-Chain &amp; MCP Lockfile Gate</span>
   <span class="c-k">uses:</span> <span class="c-v">gaussian-labs/piton@v0.5.5</span>
   <span class="c-k">with:</span>
@@ -1182,7 +1182,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
 
         <div>
           <div class="eyebrow">02 / Static Coding-Agent Lint</div>
-          <h2>Catch repo-open RCE before Claude Code or Cursor touches it.</h2>
+          <h2>Catch repo-open RCE before Claude Code, Codex, or OpenCode touches it.</h2>
           <p class="prose">
             Every PR can now smuggle shell hooks, auto-running VS Code tasks, poisoned STDIO MCP commands, and invisible Unicode prompt overrides into developer laptops. Piton scans them deterministically in under 100ms.
           </p>
@@ -1342,7 +1342,7 @@ Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
 
   <footer>
     <div class="container footer-row">
-      <div><strong>Gaussian Labs</strong> &mdash; Piton v0.5.5 (MIT) &middot; Zero-Egress Attestation: 0 outbound calls in static scan, auditable source</div>
+      <div><strong>Piton Security</strong> &mdash; Piton v0.5.5 (MIT) &middot; Zero-Egress Attestation: 0 outbound calls in static scan, auditable source</div>
       <ul class="footer-links">
         <li><a href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener">GitHub</a></li>
         <li><a href="https://github.com/marketplace/actions/piton-mcp-lockfile-ai-agent-supply-chain-gate" target="_blank" rel="noopener">Marketplace</a></li>
