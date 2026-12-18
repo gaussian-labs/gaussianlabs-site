@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A 1-Second Spellchecker for Supabase Security Rules | Gaussian Labs</title>
+  <meta name="description" content="Across 22 public supabase/migrations repositories tested inside PGlite WASM, 16 replayed cleanly in memory and 10 (62.5%) leaked real rows across 69 issues.">
+  <link rel="canonical" href="https://www.gaussianlabs.dev/research/supabase-rls-leaks">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gaussian Labs">
+  <meta property="og:url" content="https://www.gaussianlabs.dev/research/supabase-rls-leaks">
+  <meta property="og:title" content="A 1-Second Spellchecker for Supabase Security Rules">
+  <meta property="og:description" content="Why Row-Level Security leaks slip past static linters, and what happened when we tested 22 public Supabase repos in PGlite WASM.">
+  <meta property="og:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="article:published_time" content="2026-12-17T08:11:02Z">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@bladeofshanghai">
+  <meta name="twitter:title" content="A 1-Second Spellchecker for Supabase Security Rules">
+  <meta name="twitter:description" content="Testing 22 public Supabase migration folders inside embedded PGlite WASM caught 69 real RLS leaks across 10 repos.">
+  <meta name="twitter:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5' fill='none' stroke='%23fb923c' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Gaussian Labs</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/piton">Piton</a></li>
+          <li><a href="/rls-check">rls-check</a></li>
+          <li><a href="/#research" aria-current="true">Research</a></li>
+          <li><a href="/about">About</a></li>
+          <li class="nav-cta-item"><a class="nav-cta" href="https://github.com/gaussian-labs/rls-check" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="article-shell">
+      <div class="article-meta">
+        <strong>RESEARCH</strong>
+        <span>/</span>
+        <span>December 17, 2026</span>
+        <span>/</span>
+        <span>Bright Onwe, Gaussian Labs</span>
+      </div>
+
+      <h1>A 1-Second Spellchecker for Supabase Security Rules (Before You Leak Your Database)</h1>
+
+      <p class="article-dek">
+        Static linters catch when Row-Level Security is turned off. They miss when RLS is turned on, passes syntax checks, and still lets one tenant read, overwrite, or spoof another user's rows. Testing 22 public Supabase repos in PGlite WASM surfaced 69 real leaks across 10 repos.
+      </p>
+
+      <div class="article-body">
+        <p>If you build apps with Supabase and AI coding tools like Claude Code, it is surprisingly easy to ship on Friday and find out on Monday that a stranger could read or write rows across your <code>users</code> or <code>orders</code> tables.</p>
+
+        <p>Most teams assume this only happens when you forget to turn on Row-Level Security (RLS). Supabase's built-in linter catches missing <code>ENABLE ROW LEVEL SECURITY</code> right away.</p>
+
+        <p>The sneakier bug happens when you <em>do</em> enable RLS, write a policy that looks clean in review, pass every static linter, and still leave a hole open.</p>
+
+        <h2>What a Broken Policy Actually Looks Like</h2>
+
+        <p>Here is a real pattern that passes typical static checks:</p>
+
+        <pre role="region" aria-label="Broken RLS policy SQL example" tabindex="0"><code>ALTER TABLE public.orders ENABLE ROW LEVEL SECURITY;
+
+CREATE POLICY ord_sel ON public.orders
+  FOR SELECT TO authenticated USING (user_id = auth.uid());
+
+CREATE POLICY ord_ins_bad ON public.orders
+  FOR INSERT TO authenticated WITH CHECK (true);</code></pre>
+
+        <p>User A can only read their own rows, so a quick manual check looks safe. But because <code>INSERT</code> uses <code>WITH CHECK (true)</code>, User A can insert fake orders with <code>user_id</code> set to User B.</p>
+
+        <p>Why doesn't anyone test this before pushing? Because the official way (<code>pgTAP</code>) means booting a full local Supabase Docker stack and hand-writing SQL test fixtures for every table. When a coding agent is editing migrations five times an hour, nobody waits two minutes for Docker.</p>
+
+        <h2>What Happened Across 22 Real Supabase Repos</h2>
+
+        <p>So I built <a href="/rls-check">rls-check</a>, a small tool that boots PGlite (real Postgres compiled to WebAssembly) straight inside Node.js in roughly 1 second with zero Docker.</p>
+
+        <p>It creates two synthetic tenants (<code>user_a</code> / <code>org_1</code> and <code>user_b</code> / <code>org_2</code>), seeds one row each per table, and runs live <code>SET LOCAL ROLE</code> probes to read, update, delete, or spoof rows across tenants inside rolled-back transactions.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Metric (Public <code>supabase/migrations</code> Cohort, N = 22)</th>
+                <th class="num">Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Replayed cleanly end-to-end in memory</td>
+                <td class="num">16 / 22 (72.7%)</td>
+              </tr>
+              <tr>
+                <td>Replayed repos with reproducible security holes</td>
+                <td class="num">10 / 16 (62.5%)</td>
+              </tr>
+              <tr>
+                <td>Total issues surfaced across those 10 repos</td>
+                <td class="num">69 findings</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">5 of the 6 non-replaying repos referenced tables originally created manually in the Supabase web dashboard rather than in checked-in SQL migrations.</p>
+
+        <p>The 69 issues spanned disabled RLS on public tables, unauthenticated <code>anon</code> role reads, unsafe <code>SECURITY DEFINER</code> functions missing <code>SET search_path</code>, and cross-tenant <code>SELECT</code> / <code>INSERT</code> / <code>UPDATE</code> leaks.</p>
+
+        <h2>Compiler Errors Your Coding Agent Can Fix Itself</h2>
+
+        <p>When <code>rls-check</code> catches a leak, it prints the exact file, line number, and a concrete counterexample:</p>
+
+        <pre role="region" aria-label="rls-check error counterexample output" tabindex="0"><code>ERROR[RLS-006] Cross-tenant INSERT spoofing allowed on `public.orders`
+  --&gt; migrations/0001_init.sql:35
+  | Counterexample: `user_a` inserted a new row with `user_id` set to `user_b` -&gt; SUCCEEDED.
+  = help: Add an INSERT policy with `WITH CHECK (user_id = auth.uid())` on `public.orders`.</code></pre>
+
+        <p>You can wire it into Claude Code as a <code>PostToolUse</code> hook so every <code>.sql</code> edit gets checked automatically before you even review the diff:</p>
+
+        <pre role="region" aria-label="Install rls-check Claude Code hook" tabindex="0"><code>$ npx github:gaussian-labs/rls-check init</code></pre>
+
+        <p>Or run it standalone on any repository:</p>
+
+        <pre role="region" aria-label="Run rls-check standalone" tabindex="0"><code>$ npx github:gaussian-labs/rls-check</code></pre>
+
+        <div class="article-footer-box">
+          Source code (MIT): <a href="https://github.com/gaussian-labs/rls-check" target="_blank" rel="noopener">gaussian-labs/rls-check</a> &middot; Product details: <a href="/rls-check">/rls-check</a> &middot; Contact: <a href="mailto:bright@gaussianlabs.dev">bright@gaussianlabs.dev</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-logo" href="/">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>Gaussian Labs</span>
+          </a>
+          <p>Offline, zero-egress MIT security tools for AI coding agents and Postgres.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Tools</h3>
+          <ul>
+            <li><a href="/piton">Piton</a></li>
+            <li><a href="/rls-check">rls-check</a></li>
+            <li><a href="https://github.com/gaussian-labs/piton-gateway" target="_blank" rel="noopener">piton-gateway</a></li>
+            <li><a href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener">Vulnerable Demo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Research</h3>
+          <ul>
+            <li><a href="/research/750-coding-agent-workflows">750 Coding-Agent Workflows</a></li>
+            <li><a href="/research/supabase-rls-leaks">Supabase RLS Leaks</a></li>
+            <li><a href="/research/state-of-mcp-2026">State of MCP 2026</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/about">About &amp; Founder</a></li>
+            <li><a href="https://github.com/gaussian-labs" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://x.com/bladeofshanghai" target="_blank" rel="noopener">X (@bladeofshanghai)</a></li>
+            <li><a href="mailto:bright@gaussianlabs.dev">bright@gaussianlabs.dev</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Gaussian Labs &middot; MIT Open Source</span>
+        <span>Zero Cloud Egress</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

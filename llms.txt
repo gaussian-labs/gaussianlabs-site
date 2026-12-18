@@ -1,27 +1,35 @@
-# Gaussian Labs — Piton
+# Gaussian Labs
 
-> Deterministic split-hash lockfile, coding-agent RCE linter, and OTel-to-Policy compiler (`CEL`, `Cedar`, Claude Code / Cursor allowlists) for Model Context Protocol (MCP) servers and AI agents.
+> Offline, zero-egress MIT open-source security tools for AI coding agents and Postgres/Supabase databases.
 
 ## Overview
 
-Gaussian Labs builds **Piton** (`v0.5.1`, MIT-licensed), an open-source supply-chain security layer for AI coding agents and production MCP fleets. Instead of wrapping agents in probabilistic prompt firewalls, Piton enforces deterministic cryptographic pins, static config linting, offline shadow replay, and wire-speed Envoy enforcement.
+Gaussian Labs builds fast, deterministic security tooling grounded in empirical scans of public repositories. Our canonical home is [www.gaussianlabs.dev](https://www.gaussianlabs.dev/) (with `pitonsec.tech` permanently redirecting to `/piton`).
 
-## Core Capabilities (Piton v0.5.1)
+## Core Tools (MIT Open Source)
 
-- **Split-Hash MCP Lockfiles (`piton.lock`)**: Separates every MCP tool pin into a machine contract hash (`structural_sha256` over `inputSchema`) and a prose hash (`description_sha256`). Hard-blocks silent schema parameter injection everywhere and third-party description rug pulls, while keeping internal docstring edits warning-only unless poisoning lint triggers.
-- **Coding-Agent Hook & Config RCE Linter (`uvx piton-cli scan`)**: Slim 2-dependency Python CLI (`pydantic` + `pyyaml`, zero LLM API keys, zero egress) that scans `.claude/settings.json` (`curl | sh` hooks, `Bash(*)` wildcards), `.vscode/tasks.json` (JSONC `folderOpen` autorun), `.mcp.json` (malicious STDIO credential exfiltration), and `.cursor/rules` (bidi/zero-width Unicode smuggling and covert prompt overrides), with OASIS SARIF v2.1.0 output (`--format sarif`).
-- **Shadow-to-Enforce Replay & IDE Exporters (`piton replay` / `piton export`)**: Records PII-tokenized traces or ingests OpenTelemetry JSONL spans offline to verify zero false blocks against historical traces before exporting calibrated `CEL` (Solo.io `agentgateway`), `Cedar` (Stacklok ToolHive / AWS AgentCore), Claude Code `managed-mcp.json`, or Cursor enterprise allowlists.
-- **Go Envoy v3 `ext_proc` Sidecar & Control Plane**: Multi-arch distroless Go image (`ghcr.io/gaussian-labs/piton-sidecar:0.5.1`) providing live `tools/list` rug-pull blocking (`BodyMutation -32001`), RS256/ES256 OIDC JWKS + RFC 8693 OBO, response projection, secret scrubbing, and Slack/Web MRTR approval workflows.
-- **CI Integration**: Drop-in GitHub Action (`gaussian-labs/piton@v0.5.1`) published on the GitHub Actions Marketplace for pull-request gating and SARIF Code Scanning upload.
+- **Piton (`v0.5.6`)** — [https://www.gaussianlabs.dev/piton](https://www.gaussianlabs.dev/piton)
+  - Offline static scanner and split-hash MCP lockfile (`piton-cli`, 2 runtime dependencies: `pydantic` + `pyyaml`, zero cloud egress).
+  - Detects vulnerable coding-agent GitHub Actions workflows (`AGENT_CI_*` rules), repo-open RCE hooks (`.claude/settings.json`, `.vscode/tasks.json`, `.mcp.json`, `.cursor/rules`), and overnight MCP tool drift (`structural_sha256` vs. `description_sha256` in `piton.lock`).
+  - Exports OASIS SARIF v2.1.0 and compiles calibrated OTel traces into Claude Code, Cursor, AWS AgentCore Cedar, and Solo.io / Envoy CEL bundles.
+  - Run: `uvx piton-cli scan --repo .`
+- **rls-check (`v0.2.0`)** — [https://www.gaussianlabs.dev/rls-check](https://www.gaussianlabs.dev/rls-check)
+  - Sub-second Postgres and Supabase Row-Level Security borrow checker running inside embedded PGlite WASM with zero Docker.
+  - Replays `supabase/migrations/*.sql`, seeds synthetic tenants, and runs live `SET LOCAL ROLE` CRUD probes to catch disabled RLS (`RLS-001`), unsafe `SECURITY DEFINER` (`RLS-002`), anonymous reads (`RLS-003`), and cross-tenant `SELECT` / `UPDATE` / `INSERT` / `DELETE` leaks (`RLS-004`–`RLS-006`).
+  - Includes a Claude Code `PostToolUse` hook and SARIF v2.1.0 output.
+  - Run: `npx github:gaussian-labs/rls-check`
+- **piton-gateway (`v0.2.0`)** — [https://github.com/gaussian-labs/piton-gateway](https://github.com/gaussian-labs/piton-gateway)
+  - Lightweight 7.6 MB single-binary Go reverse proxy for LLM spend caps, doom-loop circuit breaking, zero-data-retention log scrubbing, and secretless upstream key injection.
 
-## Links
+## Published Empirical Research
 
-- Website: https://www.gaussianlabs.dev/
-- Research Report (Late 2026): https://www.gaussianlabs.dev/research/state-of-mcp-2026
-- GitHub Repository: https://github.com/gaussian-labs/piton
-- GitHub Actions Marketplace: https://github.com/marketplace/actions/piton-mcp-lockfile-ai-agent-supply-chain-gate
-- PyPI Package (`piton-cli`): https://pypi.org/project/piton-cli/
-- Documentation: https://gaussian-labs.github.io/piton/
-- Vulnerable Demo Repository: https://github.com/gaussian-labs/piton-vuln-demo
-- Container Image (GHCR): https://github.com/gaussian-labs/piton/pkgs/container/piton-sidecar
-- Security & Contact: mailto:bright@gaussianlabs.dev
+- **Auditing 750 Public Coding-Agent Workflows (Dec 16, 2026):** [https://www.gaussianlabs.dev/research/750-coding-agent-workflows](https://www.gaussianlabs.dev/research/750-coding-agent-workflows)
+- **A 1-Second Spellchecker for Supabase Security Rules (Dec 17, 2026):** [https://www.gaussianlabs.dev/research/supabase-rls-leaks](https://www.gaussianlabs.dev/research/supabase-rls-leaks)
+- **State of MCP & Coding-Agent Integrity (Nov 28, 2026):** [https://www.gaussianlabs.dev/research/state-of-mcp-2026](https://www.gaussianlabs.dev/research/state-of-mcp-2026)
+
+## Founder & Contact
+
+- **Founder:** Bright Onwe — [https://www.gaussianlabs.dev/about](https://www.gaussianlabs.dev/about)
+- **GitHub:** [https://github.com/gaussian-labs](https://github.com/gaussian-labs)
+- **X:** [https://x.com/bladeofshanghai](https://x.com/bladeofshanghai)
+- **Email:** [bright@gaussianlabs.dev](mailto:bright@gaussianlabs.dev)

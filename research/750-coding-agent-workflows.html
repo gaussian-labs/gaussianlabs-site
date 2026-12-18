@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>We Checked 750 Public Coding-Agent Workflows on GitHub | Gaussian Labs</title>
+  <meta name="description" content="Across 748 parsed public Claude Code, Codex, and Cursor GitHub Actions workflows, 1 in 3 (241) left an open write path and nearly 7 in 10 Claude workflows used personal OAuth tokens.">
+  <link rel="canonical" href="https://www.gaussianlabs.dev/research/750-coding-agent-workflows">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gaussian Labs">
+  <meta property="og:url" content="https://www.gaussianlabs.dev/research/750-coding-agent-workflows">
+  <meta property="og:title" content="We Checked 750 Public Coding-Agent Workflows on GitHub">
+  <meta property="og:description" content="1 in 3 left wide-open write paths on untrusted triggers, 274/399 Claude Code workflows used personal OAuth tokens, and 396 used unpinned tags.">
+  <meta property="og:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="article:published_time" content="2026-12-16T06:25:41Z">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@bladeofshanghai">
+  <meta name="twitter:title" content="We Checked 750 Public Coding-Agent Workflows on GitHub">
+  <meta name="twitter:description" content="Across 748 active agentic workflows, 241 left open write paths and 274/399 Claude setups used personal OAuth tokens.">
+  <meta name="twitter:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5' fill='none' stroke='%23fb923c' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Gaussian Labs</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/piton">Piton</a></li>
+          <li><a href="/rls-check">rls-check</a></li>
+          <li><a href="/#research" aria-current="true">Research</a></li>
+          <li><a href="/about">About</a></li>
+          <li class="nav-cta-item"><a class="nav-cta" href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="article-shell">
+      <div class="article-meta">
+        <strong>RESEARCH</strong>
+        <span>/</span>
+        <span>December 16, 2026</span>
+        <span>/</span>
+        <span>Bright Onwe, Gaussian Labs</span>
+      </div>
+
+      <h1>We Checked 750 Public Coding-Agent Workflows on GitHub. A Third of Them Had High-Severity Flaws.</h1>
+
+      <p class="article-dek">
+        Thousands of teams wire Claude Code, Codex, and Cursor directly into GitHub Actions so an agent wakes up on every new issue or comment. Across 748 parsed public workflows, 241 left wide-open write paths on untrusted triggers—and 68.7% of Claude Code setups passed a maintainer's personal OAuth token straight into CI.
+      </p>
+
+      <div class="article-body">
+        <p>In 2024, AI security mostly meant keeping chatbots from producing bad text. Compliance exercises.</p>
+
+        <p>Now teams—from solo developers to major organizations—are giving autonomous coding agents direct access to codebases, CI secrets, and release pipelines. One missing workflow condition turns any public issue thread into a trigger for a privileged runner.</p>
+
+        <p>I wanted to see how teams are actually wiring these bots up in the wild. So I pulled <strong>750 active GitHub Actions workflow files</strong> that invoke coding agents like Claude Code, Codex, and Cursor and ran a static read-only check across them. <strong>748 parsed cleanly.</strong></p>
+
+        <h2>What We Found</h2>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Pattern Observed Across Live Agentic Workflows</th>
+                <th class="num">Count</th>
+                <th class="num">Share</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Untrusted triggers reaching write perms / secrets without an author guard</td>
+                <td class="num">241 / 748</td>
+                <td class="num">32.2%</td>
+              </tr>
+              <tr>
+                <td>Claude Code workflows using personal <code>CLAUDE_CODE_OAUTH_TOKEN</code></td>
+                <td class="num">274 / 399</td>
+                <td class="num">68.7%</td>
+              </tr>
+              <tr>
+                <td>Workflows pinning coding-agent actions to mutable tags (<code>@v1</code>, <code>@beta</code>)</td>
+                <td class="num">396 / 748</td>
+                <td class="num">52.9%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Read-only static analysis of 750 sampled public <code>.github/workflows/*.yml</code> files invoking agentic actions; 748 parsed as valid YAML.</p>
+
+        <ol>
+          <li><strong>1 in 3 (241 workflows) left a wide-open write path.</strong> They trigger whenever any stranger opens an issue or comments on a PR, skip author checks in the workflow file, and hand the agent write permissions or extra repo secrets.</li>
+          <li><strong>Nearly 7 in 10 Claude Code workflows (274 out of 399) use a personal login token.</strong> Instead of a scoped API key, teams paste a maintainer's personal subscription token (<code>CLAUDE_CODE_OAUTH_TOKEN</code>) straight into CI.</li>
+          <li><strong>Over half (396 workflows) don't lock the action's version.</strong> They reference moving tags like <code>@v1</code> or <code>@beta</code> instead of an immutable 40-character commit SHA, so any upstream tag rewrite pulls directly into the build.</li>
+        </ol>
+
+        <h2>What the Broken Pattern Looks Like</h2>
+
+        <p>Here is an anonymized example of the most common vulnerable setup we saw in public repositories:</p>
+
+        <pre role="region" aria-label="Vulnerable agentic GitHub workflow example" tabindex="0"><code>on:
+  issues:
+    types: [opened]
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}</code></pre>
+
+        <p>Imagine giving a fast intern the keys to your code vault, putting a public mailbox on the street, and telling them: <em>"Read every note anyone drops in here and act on it."</em> Anyone on the internet can open a GitHub issue on a public repo. If your workflow doesn't verify who triggered it before granting write permissions, instructions hidden inside an issue or comment land straight inside the agent's prompt.</p>
+
+        <h2>The Weirdest Workaround: Security Friction Backfiring</h2>
+
+        <p>One pattern kept appearing in live workflows that almost nobody talks about.</p>
+
+        <p>Some agent harnesses try to protect CI by redacting environment variables with <code>TOKEN</code> in their name before the agent runs shell commands. That prevents the bot from trivially printing <code>$GITHUB_TOKEN</code>.</p>
+
+        <p>The side effect? Then the bot couldn't authenticate the GitHub CLI (<code>gh</code>) to triage issues. So teams added a setup step right before the agent runs:</p>
+
+        <pre role="region" aria-label="Token persistence anti-pattern" tabindex="0"><code>echo "${{ secrets.GITHUB_TOKEN }}" | gh auth login --with-token</code></pre>
+
+        <p>That writes the GitHub token to a file on the runner disk and then hands the agent shell access anyway. Filtering environment variables just pushed the credential onto the filesystem.</p>
+
+        <h2>What Clean Setups Do Instead</h2>
+
+        <p>The safest repositories we inspected don't rely on system-prompt wording to block abuse. They isolate the trigger in YAML and split untrusted reading from privileged writes:</p>
+
+        <pre role="region" aria-label="Hardened read-only agentic workflow example" tabindex="0"><code>permissions:
+  contents: read
+  issues: read
+
+jobs:
+  triage:
+    if: >
+      contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'),
+               github.event.comment.author_association)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@b4ffde65f46336ab88eb53be808477a3936bae11 # full commit SHA
+        with:
+          persist-credentials: false
+      - uses: anthropics/claude-code-action@0123456789abcdef0123456789abcdef01234567 # full commit SHA
+        with:
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}</code></pre>
+
+        <p>The bot reads untrusted text with read-only permissions, git credential persistence disabled, an explicit author association guard, a scoped API key instead of a personal OAuth token, and every action pinned to an exact 40-character commit SHA.</p>
+
+        <h2>Check Your Own Repo in Under a Second</h2>
+
+        <p>We built these workflow rules into <a href="/piton">Piton</a> (<code>piton-cli v0.5.6</code>), an MIT-licensed offline Python tool with 2 runtime dependencies (<code>pydantic</code> and <code>pyyaml</code>). It sends zero code anywhere:</p>
+
+        <pre role="region" aria-label="Run Piton scan command" tabindex="0"><code>$ uvx piton-cli scan --repo .
+$ uvx piton-cli scan --repo . --format sarif -o piton.sarif</code></pre>
+
+        <div class="article-footer-box">
+          Inspect the scanner rules in <a href="https://github.com/gaussian-labs/piton" target="_blank" rel="noopener">gaussian-labs/piton</a>, explore <a href="/piton">Piton</a>, or email <a href="mailto:bright@gaussianlabs.dev">bright@gaussianlabs.dev</a>.
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-logo" href="/">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>Gaussian Labs</span>
+          </a>
+          <p>Offline, zero-egress MIT security tools for AI coding agents and Postgres.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Tools</h3>
+          <ul>
+            <li><a href="/piton">Piton</a></li>
+            <li><a href="/rls-check">rls-check</a></li>
+            <li><a href="https://github.com/gaussian-labs/piton-gateway" target="_blank" rel="noopener">piton-gateway</a></li>
+            <li><a href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener">Vulnerable Demo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Research</h3>
+          <ul>
+            <li><a href="/research/750-coding-agent-workflows">750 Coding-Agent Workflows</a></li>
+            <li><a href="/research/supabase-rls-leaks">Supabase RLS Leaks</a></li>
+            <li><a href="/research/state-of-mcp-2026">State of MCP 2026</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/about">About &amp; Founder</a></li>
+            <li><a href="https://github.com/gaussian-labs" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://x.com/bladeofshanghai" target="_blank" rel="noopener">X (@bladeofshanghai)</a></li>
+            <li><a href="mailto:bright@gaussianlabs.dev">bright@gaussianlabs.dev</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Gaussian Labs &middot; MIT Open Source</span>
+        <span>Zero Cloud Egress</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
