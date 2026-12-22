@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>rls-check — Sub-Second Postgres &amp; Supabase RLS Checker | Gaussian Labs</title>
-  <meta name="description" content="rls-check runs inside embedded PGlite WASM in ~1 second with zero Docker to catch Postgres and Supabase Row-Level Security leaks before push.">
+  <title>rls-check — Catch Postgres &amp; Supabase RLS Leaks Before Merge | Gaussian Labs</title>
+  <meta name="description" content="1-click GitHub App, CLI, and MCP connector that tests Postgres and Supabase Row-Level Security migrations in ~1.3s with zero Docker and zero database credentials.">
   <link rel="canonical" href="https://www.gaussianlabs.dev/rls-check">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Gaussian Labs">
   <meta property="og:url" content="https://www.gaussianlabs.dev/rls-check">
-  <meta property="og:title" content="rls-check — Sub-Second Postgres &amp; Supabase RLS Checker">
-  <meta property="og:description" content="Replays supabase/migrations/*.sql in-memory with PGlite WASM, seeds synthetic tenants, and catches cross-tenant and anon RLS leaks in ~1 second.">
+  <meta property="og:title" content="rls-check — Catch Postgres &amp; Supabase RLS Leaks Before Merge">
+  <meta property="og:description" content="Runs real Postgres in memory with zero Docker or database passwords, proves cross-tenant leaks, and tests its own SQL fixes before suggesting them.">
   <meta property="og:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:creator" content="@bladeofshanghai">
-  <meta name="twitter:title" content="rls-check — Sub-Second Postgres &amp; Supabase RLS Checker">
-  <meta name="twitter:description" content="Catch Supabase &amp; Postgres RLS leaks in ~1 second using embedded PGlite WASM, with a Claude Code PostToolUse hook.">
+  <meta name="twitter:title" content="rls-check — Catch Postgres &amp; Supabase RLS Leaks Before Merge">
+  <meta name="twitter:description" content="1-click GitHub App, CLI, and MCP connector for Postgres &amp; Supabase RLS — zero Docker, zero DB creds, tested SQL fixes.">
   <meta name="twitter:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5' fill='none' stroke='%23fb923c' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
@@ -63,7 +63,7 @@
           <li><a href="/rls-check" aria-current="page">rls-check</a></li>
           <li><a href="/#research">Research</a></li>
           <li><a href="/about">About</a></li>
-          <li class="nav-cta-item"><a class="nav-cta" href="https://github.com/gaussian-labs/rls-check" target="_blank" rel="noopener">GitHub</a></li>
+          <li class="nav-cta-item"><a class="nav-cta" href="https://github.com/apps/rls-check" target="_blank" rel="noopener">Install App</a></li>
         </ul>
       </nav>
     </div>
@@ -73,41 +73,44 @@
     <section class="hero">
       <div class="container">
         <div class="hero-header">
-          <div class="eyebrow">rls-check v0.2.0 &middot; PGlite WASM &middot; MIT</div>
-          <h1>Sub-second Postgres &amp; Supabase RLS testing—with zero Docker.</h1>
+          <div class="eyebrow">rls-check v0.4.2 &middot; Free GitHub App &middot; MIT</div>
+          <h1>Catch Supabase RLS leaks before they merge.</h1>
           <p class="lead">
-            Replays your <code>supabase/migrations/*.sql</code> in-memory inside embedded Postgres WASM, seeds synthetic tenants, and proves which policies leak rows before your code ever leaves localhost.
+            Runs real Postgres in memory in about a second with zero Docker and zero database passwords. Proves whether a logged-out visitor or another customer can touch data they shouldn&rsquo;t&mdash;and tests its own SQL fix before suggesting it.
           </p>
 
+          <div class="cta-row mb-2">
+            <a class="btn btn-ink btn-lg" href="https://github.com/apps/rls-check" target="_blank" rel="noopener">Install GitHub App (Free)</a>
+            <a class="btn btn-outline btn-lg" href="https://github.com/gaussian-labs/rls-check" target="_blank" rel="noopener">View MIT Source</a>
+            <a class="btn btn-ghost btn-lg" href="https://rls-check-app-135010851380.us-central1.run.app/privacy" target="_blank" rel="noopener">Privacy &amp; Security</a>
+          </div>
+
           <div class="cmd-bar mb-1">
-            <code class="cmd-text" id="cmd-rls-run"><span class="cmd-prompt">$</span>npx github:gaussian-labs/rls-check</code>
+            <code class="cmd-text" id="cmd-rls-run"><span class="cmd-prompt">$</span>npx rls-check-cli</code>
             <button class="copy-btn" type="button" data-copy-target="cmd-rls-run">Copy</button>
           </div>
 
-          <div class="cmd-bar mb-2">
-            <code class="cmd-text" id="cmd-rls-hook"><span class="cmd-prompt">$</span>npx github:gaussian-labs/rls-check init</code>
-            <button class="copy-btn" type="button" data-copy-target="cmd-rls-hook">Copy</button>
-          </div>
-
-          <div class="cta-row">
-            <a class="btn btn-ink btn-lg" href="https://github.com/gaussian-labs/rls-check" target="_blank" rel="noopener">View on GitHub</a>
-            <a class="btn btn-outline btn-lg" href="/research/supabase-rls-leaks">Read the 22-Repo Study</a>
+          <div class="cmd-bar">
+            <code class="cmd-text" id="cmd-rls-mcp"><span class="cmd-prompt">MCP</span>https://rls-check-app-135010851380.us-central1.run.app/mcp</code>
+            <button class="copy-btn" type="button" data-copy-target="cmd-rls-mcp">Copy</button>
           </div>
         </div>
 
         <div class="frame-card" aria-label="rls-check counterexample output">
           <div class="frame-bar">
-            <span class="frame-title">npx github:gaussian-labs/rls-check</span>
-            <span class="status-pill">RLS-006 CAUGHT</span>
+            <span class="frame-title">npx rls-check-cli</span>
+            <span class="status-pill">VERIFIED FIX</span>
           </div>
           <div class="frame-body">
-            <pre class="frame-pre" role="region" aria-label="rls-check counterexample output" tabindex="0"><code><span class="tok-r">ERROR[RLS-006]</span> Cross-tenant INSERT spoofing allowed on <span class="tok-k">`public.orders`</span>
-  --&gt; migrations/0001_init.sql:35
-  | <span class="tok-w">Counterexample:</span> `user_a` inserted a new row with `user_id` set to `user_b` -&gt; <span class="tok-r">SUCCEEDED</span>.
-  = help: Add an INSERT policy with `WITH CHECK (user_id = auth.uid())` on `public.orders`.</code></pre>
+            <pre class="frame-pre" role="region" aria-label="rls-check counterexample output" tabindex="0"><code><span class="tok-r">ERROR[RLS-004]</span> Cross-tenant SELECT leak on <span class="tok-k">`public.invoices`</span>
+  --&gt; supabase/migrations/0001_init.sql:7
+  | <span class="tok-w">Counterexample:</span> `user_a` queried `user_b`'s row -&gt; returned 1 row(s).
+  = verified fix (tested against your schema):
+      <span class="tok-g">CREATE POLICY "rls_check_fix_sel_invoices" ON "public"."invoices"</span>
+        <span class="tok-g">AS RESTRICTIVE FOR SELECT TO authenticated USING ("user_id" = auth.uid());</span></code></pre>
             <div class="frame-footer">
-              <span>Replayed inside PGlite WASM in ~1s &middot; Rolled-back transactions</span>
-              <span class="frame-ok">Zero Docker &middot; Zero Network</span>
+              <span>Real Postgres in memory (~1.3s median) &middot; Sorted CRITICAL &rarr; MEDIUM</span>
+              <span class="frame-ok">Zero Docker &middot; Zero DB Creds</span>
             </div>
           </div>
         </div>
@@ -118,24 +121,24 @@
       <div class="container">
         <div class="section-intro">
           <div class="eyebrow">How It Works</div>
-          <h2>Compiler-grade counterexamples, not regex guesswork.</h2>
+          <h2>Concrete proof, not guesswork.</h2>
           <p class="lead mt-1">
-            Static SQL linters miss policy bugs like <code>WITH CHECK (true)</code> on an <code>INSERT</code> or <code>UPDATE</code> rule. <code>rls-check</code> executes real queries against your actual schema.
+            Static SQL regexes miss subtle policy traps, and AI coding agents routinely write fixes that Postgres quietly ignores. <code>rls-check</code> executes real queries against your actual schema.
           </p>
         </div>
 
         <div class="pillar-grid">
           <div class="pillar">
-            <h3>1. Boot PGlite in memory</h3>
-            <p>Starts real Postgres compiled to WebAssembly directly inside Node.js in roughly 1 second—no Docker daemon or Supabase CLI stack required.</p>
+            <h3>1. Replay migrations in memory</h3>
+            <p>Starts real Postgres in WebAssembly directly inside Node.js in ~1.3 seconds&mdash;no Docker daemon, no staging database, no passwords.</p>
           </div>
           <div class="pillar">
-            <h3>2. Replay &amp; seed tenants</h3>
-            <p>Applies your <code>supabase/migrations/*.sql</code> files and seeds isolated synthetic users and orgs (<code>user_a</code> / <code>org_1</code> vs. <code>user_b</code> / <code>org_2</code>).</p>
+            <h3>2. Try to steal another user&rsquo;s data</h3>
+            <p>Seeds two separate users and orgs, then tests every read, write, update, delete, view, storage bucket, and privileged function under strict roles.</p>
           </div>
           <div class="pillar">
-            <h3>3. Probe every CRUD boundary</h3>
-            <p>Executes <code>SET LOCAL ROLE</code> checks for <code>anon</code> and cross-tenant reads, writes, updates, and deletes inside rolled-back transactions.</p>
+            <h3>3. Verify the SQL fix first</h3>
+            <p>Before suggesting a fix, it runs the patch inside a throwaway transaction to prove the leak is closed without breaking normal user access.</p>
           </div>
         </div>
       </div>
@@ -144,40 +147,70 @@
     <section class="section">
       <div class="container">
         <div class="section-intro">
-          <div class="eyebrow">Detection Rules</div>
-          <h2>Six live checks on every migration edit.</h2>
+          <div class="eyebrow">12 Checks (v0.4.2)</div>
+          <h2>Every common Supabase &amp; Postgres auth failure.</h2>
         </div>
 
         <div class="rule-grid">
           <div class="rule-item">
             <div class="rule-id">RLS-001 &middot; CRITICAL</div>
-            <h3>RLS disabled on public table</h3>
-            <p>Flags any table in the <code>public</code> schema exposed without <code>ENABLE ROW LEVEL SECURITY</code>.</p>
+            <h3>RLS disabled on exposed table</h3>
+            <p>Flags any table open to <code>anon</code> or <code>authenticated</code> without <code>ENABLE ROW LEVEL SECURITY</code>.</p>
           </div>
           <div class="rule-item">
             <div class="rule-id">RLS-002 &middot; HIGH</div>
-            <h3>Unsafe SECURITY DEFINER</h3>
+            <h3>Missing search_path on RPC</h3>
             <p>Catches <code>SECURITY DEFINER</code> functions missing an explicit <code>SET search_path</code>.</p>
           </div>
           <div class="rule-item">
             <div class="rule-id">RLS-003 &middot; CRITICAL</div>
-            <h3>Anonymous SELECT leak</h3>
-            <p>Verifies whether the <code>anon</code> role can read rows from private application tables.</p>
+            <h3>Logged-out SELECT leak</h3>
+            <p>Proves whether unauthenticated visitors can read rows using the public <code>anon</code> key.</p>
           </div>
           <div class="rule-item">
             <div class="rule-id">RLS-004 &middot; CRITICAL</div>
             <h3>Cross-tenant SELECT leak</h3>
-            <p>Proves whether <code>user_a</code> can read rows owned by <code>user_b</code> under <code>authenticated</code>.</p>
+            <p>Proves whether one signed-in customer can read another customer&rsquo;s rows.</p>
           </div>
           <div class="rule-item">
             <div class="rule-id">RLS-005 &middot; CRITICAL</div>
-            <h3>Cross-tenant UPDATE smuggling</h3>
-            <p>Catches missing <code>WITH CHECK</code> rules that let a user reassign or modify another tenant's rows.</p>
+            <h3>Cross-tenant UPDATE / smuggling</h3>
+            <p>Catches missing <code>WITH CHECK</code> rules that let users edit another tenant&rsquo;s row or reassign ownership.</p>
           </div>
           <div class="rule-item">
             <div class="rule-id">RLS-006 &middot; CRITICAL</div>
             <h3>Cross-tenant INSERT / DELETE</h3>
-            <p>Detects <code>INSERT</code> spoofing (writing rows with another user's ID) and unauthorized row deletion.</p>
+            <p>Detects spoofed inserts under another user&rsquo;s ID, cross-tenant deletes, and wide-open write policies.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-id">RLS-007 &middot; HIGH / CRITICAL</div>
+            <h3>Views bypassing RLS</h3>
+            <p>Flags views without <code>security_invoker = true</code> and exposed materialized views.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-id">RLS-008 &middot; HIGH / CRITICAL</div>
+            <h3>Unguarded privileged RPCs</h3>
+            <p>Catches callable <code>SECURITY DEFINER</code> functions with no caller auth check (follows helper delegation).</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-id">RLS-009 &middot; HIGH / CRITICAL</div>
+            <h3>Storage bucket &amp; file leaks</h3>
+            <p>Flags public buckets and tests <code>storage.objects</code> for cross-tenant read, upload spoof, and delete.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-id">RLS-010 &middot; CRITICAL</div>
+            <h3>user_metadata spoofing</h3>
+            <p>Detects policies trusting user-editable <code>user_metadata</code> instead of server-controlled <code>app_metadata</code>.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-id">RLS-011 &middot; HIGH</div>
+            <h3>Self-row privilege escalation</h3>
+            <p>Finds policy-referenced columns (like role or org ID) that users can mutate on their own row.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-id">RLS-012 &middot; MEDIUM</div>
+            <h3>Slow per-row auth checks</h3>
+            <p>Advisory performance check flagging unwrapped <code>auth.uid()</code> calls and suggesting <code>(select auth.uid())</code>.</p>
           </div>
         </div>
       </div>
@@ -186,31 +219,38 @@
     <section class="section section-surface">
       <div class="container split-grid">
         <div>
-          <div class="eyebrow">Workflow Integration</div>
-          <h2>Runs automatically when your coding agent edits SQL.</h2>
+          <div class="eyebrow">Baseline Contracts, Live Drift &amp; MCP</div>
+          <h2>Fits humans, CI, and coding agents.</h2>
           <p class="prose mt-1">
-            Wire <code>rls-check init</code> as a Claude Code <code>PostToolUse</code> hook so every migration change is checked before you review the diff, or emit SARIF directly in GitHub Actions.
+            Commit <code>rls.contract.json</code> once so PRs only fail on <em>new</em> leaks&mdash;no alert fatigue on legacy tables. Check live dashboard drift with a metadata-only SQL snapshot (zero user rows read, zero passwords shared), or connect straight from ChatGPT, Claude, or Cursor via MCP.
           </p>
           <ul class="fact-list">
-            <li>Zero-config discovery for <code>supabase/migrations</code> and <code>migrations</code>.</li>
-            <li>Optional <code>rls.toml</code> allowlists for intentionally public tables (<code>anon_allowed</code>, <code>ignore_tables</code>, <code>fail_on</code>).</li>
-            <li>Native <code>--format sarif</code> output for GitHub Code Scanning pull-request alerts.</li>
+            <li>1-click GitHub App reads only <code>.sql</code>, <code>rls.toml</code>, and <code>rls.contract.json</code>&mdash;stores nothing.</li>
+            <li>Remote MCP endpoint for ChatGPT &amp; Claude.ai web connectors (rate-limited, stateless).</li>
+            <li>Local <code>stdio</code> MCP server (<code>npx -y rls-check-cli mcp</code>) and Claude Code hook (<code>npx rls-check-cli init</code>).</li>
+            <li>Optional <code>--format sarif</code> output for GitHub Code Scanning.</li>
           </ul>
         </div>
 
         <div class="frame-card">
           <div class="frame-bar">
-            <span class="frame-title">rls.toml &amp; CI usage</span>
+            <span class="frame-title">CLI, MCP &amp; Live Snapshot</span>
             <button class="copy-btn" type="button" data-copy-target="rls-config-code">Copy</button>
           </div>
           <div class="frame-body">
-            <pre class="frame-pre" id="rls-config-code" role="region" aria-label="rls.toml and SARIF CI configuration" tabindex="0"><code><span class="tok-c"># rls.toml (optional)</span>
-<span class="tok-k">anon_allowed</span> = [<span class="tok-v">"public_posts"</span>, <span class="tok-v">"pricing_plans"</span>]
-<span class="tok-k">ignore_tables</span> = [<span class="tok-v">"schema_migrations"</span>]
-<span class="tok-k">fail_on</span> = <span class="tok-v">"high"</span>
+            <pre class="frame-pre" id="rls-config-code" role="region" aria-label="rls-check CLI, MCP, and snapshot usage" tabindex="0"><code><span class="tok-c"># Baseline contract (fail only on new leaks)</span>
+<span class="tok-a">$</span> npx rls-check-cli contract --write
+<span class="tok-a">$</span> npx rls-check-cli diff --base rls.contract.json
 
-<span class="tok-c"># Emit OASIS SARIF v2.1.0 in CI</span>
-<span class="tok-a">$</span> npx github:gaussian-labs/rls-check --format sarif &gt; rls.sarif</code></pre>
+<span class="tok-c"># Live dashboard drift (metadata only, zero user rows)</span>
+<span class="tok-a">$</span> npx rls-check-cli snapshot-sql &gt; snapshot.sql
+<span class="tok-a">$</span> psql "$READONLY_URL" -At -f snapshot.sql &gt; schema.json
+<span class="tok-a">$</span> npx rls-check-cli diff --snapshot schema.json
+
+<span class="tok-c"># Local MCP for Cursor / Claude Code / Windsurf</span>
+{ "mcpServers": { "rls-check": {
+  "command": "npx", "args": ["-y", "rls-check-cli", "mcp"]
+} } }</code></pre>
           </div>
         </div>
       </div>
@@ -219,13 +259,13 @@
     <section class="section">
       <div class="container">
         <div class="section-intro">
-          <h2>Test your migrations in 1 second.</h2>
+          <h2>Stop shipping open tables at agent speed.</h2>
           <p class="lead mt-1">
-            Across 22 public Supabase repos we tested, 16 replayed cleanly in memory and 10 leaked real rows. See how it works or run it locally right now.
+            In our 50-repo public Supabase scan, 29 replayed cleanly in memory and <strong>20 (69%)</strong> had at least one real access leak. Install the free GitHub App in 30 seconds or run the CLI locally.
           </p>
           <div class="cta-row mt-2">
-            <a class="btn btn-ink btn-lg" href="https://github.com/gaussian-labs/rls-check" target="_blank" rel="noopener">Get rls-check on GitHub</a>
-            <a class="btn btn-outline btn-lg" href="/research/supabase-rls-leaks">Read the Study</a>
+            <a class="btn btn-ink btn-lg" href="https://github.com/apps/rls-check" target="_blank" rel="noopener">Install GitHub App (Free)</a>
+            <a class="btn btn-outline btn-lg" href="https://github.com/gaussian-labs/rls-check" target="_blank" rel="noopener">GitHub Repo</a>
             <a class="btn btn-ghost btn-lg" href="/piton">See Piton &rarr;</a>
           </div>
         </div>
@@ -246,7 +286,7 @@
             </span>
             <span>Gaussian Labs</span>
           </a>
-          <p>Offline, zero-egress MIT security tools for AI coding agents and Postgres.</p>
+          <p>Fast, deterministic MIT security tools for AI coding agents and Postgres.</p>
         </div>
 
         <div class="footer-col">
@@ -254,7 +294,7 @@
           <ul>
             <li><a href="/piton">Piton</a></li>
             <li><a href="/rls-check">rls-check</a></li>
-            <li><a href="https://github.com/gaussian-labs/piton-gateway" target="_blank" rel="noopener">piton-gateway</a></li>
+            <li><a href="https://github.com/apps/rls-check" target="_blank" rel="noopener">rls-check GitHub App</a></li>
             <li><a href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener">Vulnerable Demo</a></li>
           </ul>
         </div>
@@ -281,7 +321,7 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 Gaussian Labs &middot; MIT Open Source</span>
-        <span>Zero Cloud Egress</span>
+        <span>Zero DB Credentials &middot; Zero SQL Stored</span>
       </div>
     </div>
   </footer>
