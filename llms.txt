@@ -17,7 +17,7 @@ Gaussian Labs builds fast, deterministic security tooling grounded in empirical 
   - Sub-second Postgres and Supabase Row-Level Security borrow checker running inside embedded PGlite WASM with zero Docker.
   - Replays `supabase/migrations/*.sql`, seeds synthetic tenants, and runs live `SET LOCAL ROLE` CRUD probes to catch disabled RLS (`RLS-001`), unsafe `SECURITY DEFINER` (`RLS-002`), anonymous reads (`RLS-003`), and cross-tenant `SELECT` / `UPDATE` / `INSERT` / `DELETE` leaks (`RLS-004`–`RLS-006`).
   - Includes a Claude Code `PostToolUse` hook and SARIF v2.1.0 output.
-  - Run: `npx github:gaussian-labs/rls-check`
+  - Run: `npx rls-check-cli`
 - **piton-gateway (`v0.2.0`)** — [https://github.com/gaussian-labs/piton-gateway](https://github.com/gaussian-labs/piton-gateway)
   - Lightweight 7.6 MB single-binary Go reverse proxy for LLM spend caps, doom-loop circuit breaking, zero-data-retention log scrubbing, and secretless upstream key injection.
 
