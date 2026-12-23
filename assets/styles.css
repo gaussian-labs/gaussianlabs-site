@@ -1453,3 +1453,13 @@
     }
   }
 }
+
+.cmd-text-ellipsis {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmd-text-ellipsis .cmd-prompt {
+  margin-inline-end: 0.5ch;
+}
