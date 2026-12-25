@@ -13,9 +13,9 @@ Gaussian Labs builds fast, deterministic security tooling grounded in empirical 
   - Detects vulnerable coding-agent GitHub Actions workflows (`AGENT_CI_*` rules), repo-open RCE hooks (`.claude/settings.json`, `.vscode/tasks.json`, `.mcp.json`, `.cursor/rules`), and overnight MCP tool drift (`structural_sha256` vs. `description_sha256` in `piton.lock`).
   - Exports OASIS SARIF v2.1.0 and compiles calibrated OTel traces into Claude Code, Cursor, AWS AgentCore Cedar, and Solo.io / Envoy CEL bundles.
   - Run: `uvx piton-cli scan --repo .`
-- **rls-check (`v0.2.0`)** — [https://www.gaussianlabs.dev/rls-check](https://www.gaussianlabs.dev/rls-check)
-  - Sub-second Postgres and Supabase Row-Level Security borrow checker running inside embedded PGlite WASM with zero Docker.
-  - Replays `supabase/migrations/*.sql`, seeds synthetic tenants, and runs live `SET LOCAL ROLE` CRUD probes to catch disabled RLS (`RLS-001`), unsafe `SECURITY DEFINER` (`RLS-002`), anonymous reads (`RLS-003`), and cross-tenant `SELECT` / `UPDATE` / `INSERT` / `DELETE` leaks (`RLS-004`–`RLS-006`).
+- **rls-check (`v0.4.3`)** — [https://www.gaussianlabs.dev/rls-check](https://www.gaussianlabs.dev/rls-check)
+  - In-memory Postgres and Supabase Row-Level Security verifier running inside embedded PGlite WASM with zero Docker and zero database credentials.
+  - Replays `supabase/migrations/*.sql`, seeds synthetic tenants, and runs live `SET LOCAL ROLE` CRUD probes across 12 checks (`RLS-001`–`RLS-012`), including `SAVEPOINT`-verified SQL fixes, baseline contracts, zero-cred metadata snapshots, a free 1-click GitHub App, and hosted/local MCP connectors.
   - Includes a Claude Code `PostToolUse` hook and SARIF v2.1.0 output.
   - Run: `npx rls-check-cli`
 - **piton-gateway (`v0.2.0`)** — [https://github.com/gaussian-labs/piton-gateway](https://github.com/gaussian-labs/piton-gateway)
