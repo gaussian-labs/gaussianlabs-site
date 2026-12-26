@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Piton — Offline Security Scanner &amp; MCP Lockfile | Gaussian Labs</title>
-  <meta name="description" content="Piton v0.5.6 is an offline static scanner and split-hash MCP lockfile for Claude Code, Codex, Cursor, OpenCode, and GitHub Actions workflows.">
+  <meta name="description" content="Piton v0.5.8 is an offline static scanner and split-hash MCP lockfile for Claude Code, Codex, Cursor, OpenCode, and GitHub Actions workflows.">
   <link rel="canonical" href="https://www.gaussianlabs.dev/piton">
 
   <meta property="og:type" content="website">
@@ -73,7 +73,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-header">
-          <div class="eyebrow">Piton v0.5.6 &middot; MIT Python CLI &amp; GitHub Action</div>
+          <div class="eyebrow">Piton v0.5.8 &middot; MIT Python CLI &amp; GitHub Action</div>
           <h1>Offline security scanner and split-hash lockfile for AI coding agents.</h1>
           <p class="lead">
             Catch vulnerable coding-agent GitHub Actions workflows, repo-open RCE hooks, and overnight MCP tool rug pulls in under 1 second—with 2 dependencies (<code>pydantic</code> + <code>pyyaml</code>) and zero cloud tokens.
@@ -94,7 +94,7 @@
 
         <div class="frame-card" aria-label="Piton Quickstart Workbench">
           <div class="frame-bar">
-            <span class="frame-title">piton-cli v0.5.6 &middot; zero cloud egress</span>
+            <span class="frame-title">piton-cli v0.5.8 &middot; zero cloud egress</span>
             <div class="frame-tabs" role="tablist" aria-label="Piton quickstart examples">
               <button
                 class="frame-tab"
@@ -158,7 +158,7 @@
               </div>
               <pre class="frame-pre" id="piton-code-action" role="region" aria-label="Piton GitHub Action YAML" tabindex="0"><code><span class="tok-c"># Fails PRs on open coding-agent write paths, hook RCE, and MCP lockfile drift</span>
 - <span class="tok-k">name:</span> <span class="tok-v">Piton — AI Agent Supply-Chain &amp; MCP Gate</span>
-  <span class="tok-k">uses:</span> <span class="tok-v">gaussian-labs/piton@v0.5.6</span>
+  <span class="tok-k">uses:</span> <span class="tok-v">gaussian-labs/piton@v0.5.8</span>
   <span class="tok-k">with:</span>
     <span class="tok-k">scan-only:</span> <span class="tok-v">"true"</span>
     <span class="tok-k">sarif-file:</span> <span class="tok-v">piton.sarif</span></code></pre>
