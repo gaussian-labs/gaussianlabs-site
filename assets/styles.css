@@ -1463,3 +1463,9 @@
 .cmd-text-ellipsis .cmd-prompt {
   margin-inline-end: 0.5ch;
 }
+
+@layer utilities {
+  .cmd-bar-bottom {
+    margin-top: auto;
+  }
+}
