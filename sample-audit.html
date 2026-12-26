@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sample 48-Hour Audit Report — Gaussian Labs</title>
+  <meta name="description" content="Redacted sample of the 48-hour Supabase RLS and coding-agent CI security audit delivered by Bright Onwe (Gaussian Labs).">
+  <link rel="canonical" href="https://www.gaussianlabs.dev/sample-audit">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Gaussian Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/piton">Piton</a></li>
+          <li><a href="/rls-check">rls-check</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#research">Research</a></li>
+          <li><a href="/about">About</a></li>
+          <li class="nav-cta-item"><a class="nav-cta" href="https://github.com/gaussian-labs" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <div class="eyebrow">Sample Deliverable &middot; Redacted Example</div>
+          <h1>48-Hour Security Audit Report</h1>
+          <p class="lead">
+            Below is the exact format you get from my $1,000 flat-fee audit. Modeled on real bugs I found in public Supabase and coding-agent repos &mdash; zero DB passwords, zero customer rows read.
+          </p>
+        </div>
+
+        <article class="card">
+          <div class="card-tag">Executive Summary</div>
+          <h3>Scope &amp; Verification</h3>
+          <p>
+            <strong>Repository:</strong> <code>acme-app</code> (redacted example)<br>
+            <strong>Method:</strong> Offline PGlite WASM migration replay (<code>rls-check-cli</code>) + static CI/editor scan (<code>piton-cli</code>)<br>
+            <strong>Turnaround:</strong> 26 hours &middot; <strong>Findings:</strong> 2 Critical, 1 High, 1 Medium &middot; <strong>Verified Fixes:</strong> All 4 re-tested before delivery
+          </p>
+        </article>
+
+        <div class="grid-2 mt-2">
+          <article class="card">
+            <div class="card-tag">Critical &middot; RLS-005</div>
+            <h3>Cross-tenant insert on <code>public.invoices</code></h3>
+            <p>
+              <strong>Repro:</strong> <code>user_a</code> inserts a row with <code>user_id = user_b</code> because the <code>INSERT</code> policy uses <code>WITH CHECK (true)</code>.<br>
+              <strong>Fix:</strong> Replaced with <code>TO authenticated WITH CHECK (user_id = (SELECT auth.uid()))</code> and verified inside a Postgres <code>SAVEPOINT</code> that <code>user_a</code> can still insert own rows while cross-tenant insert fails.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">Critical &middot; AGENT_CI_UNTRUSTED_WRITE_PATH</div>
+            <h3>Open write path in <code>.github/workflows/claude.yml</code></h3>
+            <p>
+              <strong>Repro:</strong> <code>issue_comment</code> triggers a job with <code>contents: write</code> and <code>pull-requests: write</code> with no <code>author_association</code> gate.<br>
+              <strong>Fix:</strong> Added explicit owner/member gate, moved dynamic inputs to <code>env:</code>, and pinned actions by commit SHA.
+            </p>
+          </article>
+        </div>
+
+        <div class="grid-2 mt-2">
+          <article class="card">
+            <div class="card-tag">High &middot; RLS-008</div>
+            <h3>Unchecked <code>SECURITY DEFINER</code> RPC</h3>
+            <p>
+              <code>public.admin_export_orders()</code> executes with definer rights and no <code>auth.uid()</code> / role check, allowing any authenticated caller to enumerate rows. Added explicit caller guard + <code>SET search_path = ''</code>.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-tag">CI Regression Gate</div>
+            <h3>Wired into your repo</h3>
+            <p>
+              Final PR adds <code>rls-check-cli</code> and <code>piton-cli</code> checks on every pull request so future migrations or workflow edits cannot silently re-open these paths.
+            </p>
+          </article>
+        </div>
+
+        <div class="cta-row mt-2">
+          <a class="btn btn-ink btn-lg" href="mailto:bright@gaussianlabs.dev?subject=48-Hour%20Security%20Audit%20(%241%2C000)&amp;body=Hi%20Bright%2C%0A%0ARepo%20%2F%20stack%20(Supabase%2C%20GitHub%20Actions%2C%20both)%3A%20%0ATarget%20week%3A%20%0AMutual%20NDA%20needed%3F%20%0A">Request $1,000 Audit</a>
+          <a class="btn btn-outline btn-lg" href="/">Back to home &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bright Onwe &middot; Gaussian Labs &middot; MIT Open Source</span>
+        <span><a href="mailto:bright@gaussianlabs.dev">bright@gaussianlabs.dev</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
