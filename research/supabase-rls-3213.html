@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>We Ran 58,171 Attack Probes Against 3,213 Supabase Repos | Gaussian Labs</title>
+  <meta name="description" content="Even after stripping perf lints, false positives, and public lookup tables, 60.5% (1,234 / 2,041) of clean-replay public Supabase repos still ship at least one CRITICAL RLS bug.">
+  <link rel="canonical" href="https://www.gaussianlabs.dev/research/supabase-rls-3213">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Gaussian Labs">
+  <meta property="og:url" content="https://www.gaussianlabs.dev/research/supabase-rls-3213">
+  <meta property="og:title" content="We Ran 58,171 Attack Probes Against 3,213 Supabase Repos">
+  <meta property="og:description" content="60.5% of clean-replay public Supabase repos still ship at least one CRITICAL RLS flaw—and the rate doesn't drop with GitHub stars.">
+  <meta property="og:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="article:published_time" content="2026-12-27T22:55:00Z">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@bladeofshanghai">
+  <meta name="twitter:title" content="We Ran 58,171 Attack Probes Against 3,213 Supabase Repos">
+  <meta name="twitter:description" content="60.5% of clean-replay repos ship a CRITICAL RLS flaw, stars don't fix it, and running at scale caught a real FP bug in our own scanner.">
+  <meta name="twitter:image" content="https://www.gaussianlabs.dev/assets/gaussian-labs-og.png">
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111318'/%3E%3Cpath d='M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5' fill='none' stroke='%23fb923c' stroke-width='2.8' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Gaussian Labs</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button
+          class="menu-button"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <path d="M3 5.5h14M3 10h14M3 14.5h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/piton">Piton</a></li>
+          <li><a href="/rls-check">rls-check</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#research" aria-current="true">Research</a></li>
+          <li><a href="/about">About</a></li>
+          <li class="nav-cta-item"><a class="nav-cta" href="https://github.com/gaussian-labs/rls-check" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <article class="article-shell">
+      <div class="article-meta">
+        <strong>RESEARCH</strong>
+        <span>/</span>
+        <span>December 27, 2026</span>
+        <span>/</span>
+        <span>Bright Onwe, Gaussian Labs</span>
+      </div>
+
+      <h1>We Ran 58,171 Attack Probes Against 3,213 Supabase Repos. 60.5% Had a Critical RLS Bug.</h1>
+
+      <p class="article-dek">
+        Earlier I ran a 22-repo smoke test for <a href="/rls-check">rls-check</a>. This time I screened 15,093 active public GitHub repos, replayed 3,213 real <code>supabase/migrations</code> folders inside Postgres (PGlite WASM), and audited every finding for false positives—including one I caught in my own scanner.
+      </p>
+
+      <div class="article-body">
+        <p>Every week someone on X posts another vibe-coded Supabase app leaking its <code>users</code> table because RLS was turned off. The usual assumption is that once you turn RLS on, or once a repo gets stars and code review, the problem goes away.</p>
+
+        <p>I wanted real numbers instead of anecdotes. So I pulled <strong>15,093 active, non-fork GitHub repos</strong> referencing Supabase (Jul 2025–Dec 2026), verified <strong>3,213</strong> with <code>supabase/migrations/*.sql</code> via GraphQL, and ran <code>rls-check v0.4.3</code> against every single one inside isolated PGlite instances.</p>
+
+        <p>Across the corpus: <strong>2,041 complete replays</strong>, 1,098 partial replays, <strong>27,043 Postgres tables probed</strong>, <strong>58,171 dynamic attack probes</strong>, and only 3 CLI errors (0.09%).</p>
+
+        <h2>Clean Headline Numbers (FPs &amp; Perf Lints Stripped)</h2>
+
+        <p>Raw scanner numbers always look scary if you pad them with performance warnings or intentional public tables. Before counting a single headline figure, I removed:</p>
+
+        <ul>
+          <li><strong><code>RLS-012</code> (21,704 hits, 57.1% of raw findings):</strong> Missing <code>(select auth.uid())</code> initPlan caching is a query speed lint, not a security flaw.</li>
+          <li><strong><code>RLS-011</code> (282 hits):</strong> A real false-positive bug I found in my own scanner during this audit (fixed in <code>rls-check</code> commit <code>6a4ade4</code>; details below).</li>
+          <li><strong>Non-<code>public</code> schemas &amp; token-gated RPCs</strong> for <code>RLS-008</code>, plus common public lookup table names (<code>countries</code>, <code>categories</code>, <code>products</code>, etc.) for <code>RLS-003</code> / <code>RLS-004</code>.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rule / Failure Class</th>
+                <th class="num">All Probed (N=2,694)</th>
+                <th class="num">Complete Only (N=2,041)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Repos with &ge;1 clean CRITICAL flaw</strong></td>
+                <td class="num"><strong>1,701 (63.1%)</strong></td>
+                <td class="num"><strong>1,234 (60.5%)</strong></td>
+              </tr>
+              <tr>
+                <td><code>RLS-004</code> Cross-tenant <code>SELECT</code> leak <em>(excl. lookup tables)</em></td>
+                <td class="num">863 (32.0%)</td>
+                <td class="num">625 (30.6%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-008</code> Unguarded <code>public.*</code> <code>SECURITY DEFINER</code> RPC <em>(non-token, CRIT/HIGH)</em></td>
+                <td class="num">644 (23.9%)</td>
+                <td class="num">394 (19.3%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-003</code> Unauthenticated <code>anon</code> <code>SELECT</code> <em>(excl. lookup tables)</em></td>
+                <td class="num">667 (24.8%)</td>
+                <td class="num">481 (23.6%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-003</code> Unauthenticated <code>anon</code> <code>INSERT</code> <em>(excl. lookup tables)</em></td>
+                <td class="num">285 (10.6%)</td>
+                <td class="num">206 (10.1%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-006</code> Cross-tenant <code>INSERT</code> spoof / <code>DELETE</code></td>
+                <td class="num">409 (15.2%)</td>
+                <td class="num">296 (14.5%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-001</code> RLS completely disabled on exposed table</td>
+                <td class="num">370 (13.7%)</td>
+                <td class="num">268 (13.1%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-005</code> Cross-tenant <code>UPDATE</code> / missing <code>WITH CHECK</code></td>
+                <td class="num">206 (7.6%)</td>
+                <td class="num">148 (7.3%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-002</code> <code>SECURITY DEFINER</code> missing <code>SET search_path</code></td>
+                <td class="num">238 (8.8%)</td>
+                <td class="num">134 (6.6%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-007</code> View missing <code>security_invoker = true</code> / matview</td>
+                <td class="num">159 (5.9%)</td>
+                <td class="num">104 (5.1%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-009</code> Storage write bugs (<code>INSERT</code> / <code>DELETE</code>)</td>
+                <td class="num">146 (5.4%)</td>
+                <td class="num">110 (5.4%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-009</code> Sensitive-named buckets (<code>CRITICAL</code>)</td>
+                <td class="num">39 (1.4%)</td>
+                <td class="num">27 (1.3%)</td>
+              </tr>
+              <tr>
+                <td><code>RLS-010</code> Policy trusts self-editable <code>user_metadata</code></td>
+                <td class="num">5 (0.2%)</td>
+                <td class="num">1 (0.05%)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Primary benchmark uses <code>complete</code> replays (all migrations executed with zero SQL errors). Real-world examples below are anonymized; zero repo names or live endpoints are published.</p>
+
+        <h2>1. Stars Don't Fix RLS</h2>
+
+        <p>If this were just tutorial repos and weekend prototypes, the failure rate should collapse as soon as projects get real traction. It didn't:</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>GitHub Star Tier</th>
+                <th class="num">Probed Repos</th>
+                <th class="num">&ge;1 Clean CRITICAL</th>
+                <th class="num"><code>RLS-008</code></th>
+                <th class="num"><code>RLS-004</code></th>
+                <th class="num"><code>RLS-009</code></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0 stars</td>
+                <td class="num">2,240</td>
+                <td class="num"><strong>62.9%</strong></td>
+                <td class="num">30.0%</td>
+                <td class="num">33.3%</td>
+                <td class="num">17.0%</td>
+              </tr>
+              <tr>
+                <td>1–4 stars</td>
+                <td class="num">399</td>
+                <td class="num"><strong>64.4%</strong></td>
+                <td class="num">32.6%</td>
+                <td class="num">36.3%</td>
+                <td class="num">20.6%</td>
+              </tr>
+              <tr>
+                <td>5–9 stars</td>
+                <td class="num">33</td>
+                <td class="num"><strong>63.6%</strong></td>
+                <td class="num">27.3%</td>
+                <td class="num">33.3%</td>
+                <td class="num">15.2%</td>
+              </tr>
+              <tr>
+                <td>10+ stars</td>
+                <td class="num">22</td>
+                <td class="num"><strong>63.6%</strong></td>
+                <td class="num">36.4%</td>
+                <td class="num">36.4%</td>
+                <td class="num">22.7%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="footnote">Small sample sizes in the 5–9&starf; and 10+&starf; buckets mean exact percentages have wider error bars, but the flat trend holds across the corpus.</p>
+
+        <h2>2. The #1 Postgres Default Everyone Misses</h2>
+
+        <p>In PostgreSQL, creating a new function automatically grants <code>EXECUTE</code> to <code>PUBLIC</code>. Writing <code>GRANT EXECUTE ... TO service_role;</code> does <strong>not</strong> revoke <code>anon</code> or <code>authenticated</code>.</p>
+
+        <p>In <strong>19.3% of complete-replay repos (394 / 2,041)</strong>, at least one <code>public.*</code> <code>SECURITY DEFINER</code> RPC was callable by <code>anon</code> with no caller auth check—bypassing RLS completely. Real anonymized examples we caught:</p>
+
+        <ul>
+          <li>A P2P payments app exposing <code>public.adjust_balance(p_user_id, p_delta)</code> and <code>public.execute_payment(...)</code> to <code>anon</code>.</li>
+          <li>A sales CRM exposing <code>public.admin_list_users()</code> without checking <code>auth.uid()</code>.</li>
+          <li>A civic platform exposing <code>public.backend_admin_action(p_actor_id, ...)</code> that trusted a caller-supplied actor UUID.</li>
+          <li>A membership app exposing <code>public.get_email_by_cpf(p_cpf)</code>, letting unauthenticated callers map national IDs to emails.</li>
+        </ul>
+
+        <pre role="region" aria-label="Exact SQL fix for unrevoked SECURITY DEFINER RPC" tabindex="0"><code>-- Adding GRANT EXECUTE ... TO service_role is NOT enough:
+REVOKE EXECUTE ON FUNCTION public.admin_list_users() FROM PUBLIC, anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.admin_list_users() TO service_role;</code></pre>
+
+        <h2>3. The Forgotten <code>WITH CHECK</code> &amp; Private Storage Traps</h2>
+
+        <p>Ninety-seven findings under <code>RLS-005</code> were the same subtle bug: developers correctly wrote <code>USING (user_id = auth.uid())</code> on <code>UPDATE</code> so users can only touch their own row—then forgot <code>WITH CHECK</code>, allowing owner-column reassignment across tenants on tables like <code>organizations</code>, <code>user_roles</code>, <code>business_members</code>, and <code>customers</code>.</p>
+
+        <p>On Supabase Storage, <strong>146 repos (5.4%)</strong> allowed cross-tenant <code>INSERT</code> spoofing or <code>DELETE</code>, and <strong>39 repos</strong> exposed sensitive-named buckets (including <code>medical-documents</code> marked <code>public = true</code> and a bucket literally named <code>evidence-private</code> leaking cross-tenant reads). Five repos also granted admin privileges from self-editable <code>user_metadata</code> (<code>RLS-010</code>)—including a 23-star shop and a repo with <code>-devsecops</code> in the name.</p>
+
+        <h2>4. Honest Self-Audit: A Bug I Caught in My Own Scanner</h2>
+
+        <p>Running at 3,213-repo scale immediately caught a nasty false-positive bug in <code>rls-check v0.4.3</code>'s <code>RLS-011</code> rule. It stored policy-referenced identifiers in one global flat <code>Set</code> across the entire database—so <code>storage.objects.name</code> leaked the column name <code>name</code> into 112 unrelated tables, and <code>auth.uid()</code> leaked <code>auth</code> into 18 more.</p>
+
+        <p>I fixed all four scanner issues in <a href="https://github.com/gaussian-labs/rls-check/commit/6a4ade4" target="_blank" rel="noopener"><code>rls-check</code> commit <code>6a4ade4</code></a> before publishing these numbers: per-table alias-aware scoping for <code>RLS-011</code>, moving <code>RLS-012</code> into a separate non-blocking performance advisory section, and downgrading non-exposed <code>private</code> schemas and capability-token RPCs in <code>RLS-008</code>.</p>
+
+        <h2>Run It on Your Own Repo in 1 Second</h2>
+
+        <p>You can test your own <code>supabase/migrations</code> locally with zero Docker and zero database credentials—or connect the hosted MCP server straight to Cursor or Claude Code:</p>
+
+        <pre role="region" aria-label="Run rls-check CLI" tabindex="0"><code>npx rls-check-cli</code></pre>
+
+        <p>Hosted MCP endpoint: <a href="https://mcp.gaussianlabs.dev/mcp" target="_blank" rel="noopener"><code>https://mcp.gaussianlabs.dev/mcp</code></a> &middot; GitHub App: <a href="https://github.com/apps/rls-check" target="_blank" rel="noopener"><code>github.com/apps/rls-check</code></a></p>
+
+        <p><em>Found bugs in real repos are being disclosed privately—zero repo names or live endpoints are listed here. Earlier pilot writeup: <a href="/research/supabase-rls-leaks">22-repo smoke test (Dec 17, 2026)</a>.</em></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="site-logo" href="/">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+                <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span>Gaussian Labs</span>
+          </a>
+          <p>Offline, zero-egress MIT security tools for AI coding agents and Postgres.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Tools</h3>
+          <ul>
+            <li><a href="/piton">Piton</a></li>
+            <li><a href="/rls-check">rls-check</a></li>
+            <li><a href="https://github.com/gaussian-labs/piton-gateway" target="_blank" rel="noopener">piton-gateway</a></li>
+            <li><a href="https://github.com/gaussian-labs/piton-vuln-demo" target="_blank" rel="noopener">Vulnerable Demo</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Research</h3>
+          <ul>
+            <li><a href="/research/750-coding-agent-workflows">750 Coding-Agent Workflows</a></li>
+            <li><a href="/research/supabase-rls-3213">3,213 Supabase Repos</a></li>
+            <li><a href="/research/state-of-mcp-2026">State of MCP 2026</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Company</h3>
+          <ul>
+            <li><a href="/about">About &amp; Founder</a></li>
+            <li><a href="https://github.com/gaussian-labs" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://x.com/bladeofshanghai" target="_blank" rel="noopener">X (@bladeofshanghai)</a></li>
+            <li><a href="mailto:bright@gaussianlabs.dev">bright@gaussianlabs.dev</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Gaussian Labs &middot; MIT Open Source</span>
+        <span>Zero Cloud Egress</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
