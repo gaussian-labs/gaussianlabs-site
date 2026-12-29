@@ -148,7 +148,7 @@
     <section class="section">
       <div class="container">
         <div class="section-intro">
-          <div class="eyebrow">12 Checks (v0.4.3)</div>
+          <div class="eyebrow">12 Checks (v0.5.0)</div>
           <h2>Every common Supabase &amp; Postgres auth failure.</h2>
         </div>
 
@@ -209,9 +209,9 @@
             <p>Finds policy-referenced columns (like role or org ID) that users can mutate on their own row.</p>
           </div>
           <div class="rule-item">
-            <div class="rule-id">RLS-012 &middot; MEDIUM</div>
+            <div class="rule-id">RLS-012 &middot; PERF (NON-BLOCKING)</div>
             <h3>Slow per-row auth checks</h3>
-            <p>Advisory performance check flagging unwrapped <code>auth.uid()</code> calls and suggesting <code>(select auth.uid())</code>.</p>
+            <p>Grouped performance advisory flagging unwrapped <code>auth.uid()</code> calls and suggesting <code>(select auth.uid())</code>.</p>
           </div>
         </div>
       </div>
@@ -227,7 +227,7 @@
           </p>
           <ul class="fact-list">
             <li>1-click GitHub App reads only <code>.sql</code>, <code>rls.toml</code>, and <code>rls.contract.json</code>&mdash;stores nothing.</li>
-            <li>Remote MCP endpoint for ChatGPT &amp; Claude.ai web connectors (rate-limited, stateless).</li>
+            <li>Remote MCP endpoint (<code>https://mcp.gaussianlabs.dev/mcp</code>) for ChatGPT &amp; Claude.ai web connectors (rate-limited, stateless)&mdash;verified on <a href="https://glama.ai/mcp/connectors/io.github.gaussian-labs/rls-check" target="_blank" rel="noopener">Glama</a>.</li>
             <li>Local <code>stdio</code> MCP server (<code>npx -y rls-check-cli mcp</code>) and Claude Code hook (<code>npx rls-check-cli init</code>).</li>
             <li>Optional <code>--format sarif</code> output for GitHub Code Scanning.</li>
           </ul>
