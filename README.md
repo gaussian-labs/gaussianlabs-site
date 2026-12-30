@@ -6,7 +6,7 @@ Static marketing, documentation hub, and empirical security research site for **
 
 - `/` (`index.html`) — Overview of Gaussian Labs, **rls-check**, **Piton**, fixed-scope audits, and empirical research.
 - `/rls-check` (`rls-check.html`) — Dedicated product page for **rls-check** (`v0.5.2`, MIT), the PGlite WASM Postgres/Supabase RLS verifier, `gl-proof/v1` receipts, and opt-in app AuthZ checks.
-- `/piton` (`piton.html`) — Dedicated product page for **Piton** (`v0.5.6`, MIT), the offline agentic CI workflow linter, repo-open RCE scanner, and split-hash MCP lockfile.
+- `/piton` (`piton.html`) — Dedicated product page for **Piton** (`v0.5.8`, MIT), the offline agentic CI workflow linter, repo-open RCE scanner, and split-hash MCP lockfile.
 - `/sample-audit` (`sample-audit.html`) — Redacted 48-hour security audit sample report (4 verified findings).
 - `/research/supabase-rls-3213` — 58,171 live PGlite probes across 3,213 public Supabase repos (60.5% clean-replay repos shipped ≥1 critical RLS flaw).
 - `/research/750-coding-agent-workflows` — Empirical scan of 750 public coding-agent GitHub Actions workflows.
