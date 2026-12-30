@@ -74,7 +74,7 @@
     <section class="hero">
       <div class="container">
         <div class="hero-header">
-          <div class="eyebrow">rls-check v0.4.3 &middot; Free GitHub App &middot; MIT</div>
+          <div class="eyebrow">rls-check v0.5.2 &middot; Free GitHub App &middot; MIT</div>
           <h1>Catch Supabase RLS leaks before they merge.</h1>
           <p class="lead">
             Runs real Postgres in memory in about a second with zero Docker and zero database passwords. Proves whether a logged-out visitor or another customer can touch data they shouldn&rsquo;t&mdash;and tests its own SQL fix before suggesting it.
@@ -83,7 +83,7 @@
           <div class="cta-row mb-2">
             <a class="btn btn-ink btn-lg" href="https://github.com/apps/rls-check" target="_blank" rel="noopener">Install GitHub App (Free)</a>
             <a class="btn btn-outline btn-lg" href="https://github.com/gaussian-labs/rls-check" target="_blank" rel="noopener">View MIT Source</a>
-            <a class="btn btn-ghost btn-lg" href="https://mcp.gaussianlabs.dev/privacy" target="_blank" rel="noopener">Privacy &amp; Security</a>
+            <a class="btn btn-ghost btn-lg" href="/privacy">Privacy &amp; Security</a>
           </div>
 
           <div class="cmd-bar mb-1">
@@ -148,7 +148,7 @@
     <section class="section">
       <div class="container">
         <div class="section-intro">
-          <div class="eyebrow">12 Checks (v0.5.0)</div>
+          <div class="eyebrow">13 SQL Checks + 4 App AuthZ Checks (v0.5.2)</div>
           <h2>Every common Supabase &amp; Postgres auth failure.</h2>
         </div>
 
@@ -213,6 +213,16 @@
             <h3>Slow per-row auth checks</h3>
             <p>Grouped performance advisory flagging unwrapped <code>auth.uid()</code> calls and suggesting <code>(select auth.uid())</code>.</p>
           </div>
+          <div class="rule-item">
+            <div class="rule-id">RLS-013 &middot; CRITICAL</div>
+            <h3>Vertical RBAC self-promotion</h3>
+            <p>Detects users able to mutate role flags (<code>is_admin</code>, <code>role</code>, <code>org_role</code>) on their own row, with verified column-level <code>REVOKE</code>/<code>GRANT</code> patches.</p>
+          </div>
+          <div class="rule-item">
+            <div class="rule-id">APP-001..004 &middot; OPT-IN APP SCAN</div>
+            <h3>Server-side AuthZ &amp; webhook checks</h3>
+            <p>Scans app code (<code>rls-check app</code>) for unauth <code>service_role</code> keys, client-prefixed secrets, <code>getSession()</code> without <code>getUser()</code>, and unsigned webhooks.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -229,7 +239,7 @@
             <li>1-click GitHub App reads only <code>.sql</code>, <code>rls.toml</code>, and <code>rls.contract.json</code>&mdash;stores nothing.</li>
             <li>Remote MCP endpoint (<code>https://mcp.gaussianlabs.dev/mcp</code>) for ChatGPT &amp; Claude.ai web connectors (rate-limited, stateless)&mdash;verified on <a href="https://glama.ai/mcp/connectors/io.github.gaussian-labs/rls-check" target="_blank" rel="noopener">Glama</a>.</li>
             <li>Local <code>stdio</code> MCP server (<code>npx -y rls-check-cli mcp</code>) and Claude Code hook (<code>npx rls-check-cli init</code>).</li>
-            <li>Optional <code>--format sarif</code> output for GitHub Code Scanning.</li>
+            <li>Optional <code>--format sarif</code> output for GitHub Code Scanning and Ed25519-signed <code>gl-proof/v1</code> receipts (<code>prove</code> / <code>verify</code> / <code>keygen</code>).</li>
           </ul>
         </div>
 
@@ -262,7 +272,7 @@
         <div class="section-intro">
           <h2>Stop shipping open tables at agent speed.</h2>
           <p class="lead mt-1">
-            In our 50-repo public Supabase scan (expanded from the <a href="/research/supabase-rls-leaks">initial 22-repo study</a>), 29 replayed cleanly in memory and <strong>20 (69%)</strong> had at least one real access leak. Install the free GitHub App in 30 seconds or run the CLI locally.
+            Across <strong>3,213 public Supabase repos</strong> and <strong>58,171 live PGlite probes</strong> (<a href="/research/supabase-rls-3213">read the Dec 2026 study</a>), <strong>60.5% (1,234 / 2,041)</strong> of complete-replay repos shipped at least one critical RLS flaw. Install the free GitHub App in 30 seconds or run the CLI locally.
           </p>
           <div class="cta-row mt-2">
             <a class="btn btn-ink btn-lg" href="https://github.com/apps/rls-check" target="_blank" rel="noopener">Install GitHub App (Free)</a>
@@ -304,7 +314,7 @@
           <h3>Research</h3>
           <ul>
             <li><a href="/research/750-coding-agent-workflows">750 Coding-Agent Workflows</a></li>
-            <li><a href="/research/supabase-rls-leaks">Supabase RLS Leaks</a></li>
+            <li><a href="/research/supabase-rls-3213">3,213 Supabase Repos</a></li>
             <li><a href="/research/state-of-mcp-2026">State of MCP 2026</a></li>
           </ul>
         </div>
@@ -322,7 +332,7 @@
 
       <div class="footer-bottom">
         <span>&copy; 2026 Gaussian Labs &middot; MIT Open Source</span>
-        <span>Zero DB Credentials &middot; Zero SQL Stored</span>
+        <span><a href="/security">Security</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/contact">Contact</a></span>
       </div>
     </div>
   </footer>

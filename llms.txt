@@ -1,6 +1,6 @@
 # Gaussian Labs
 
-> Offline, zero-egress MIT open-source security tools for AI coding agents and Postgres/Supabase databases.
+> Offline, zero-egress MIT open-source security tools for Postgres/Supabase databases and AI coding agents.
 
 ## Overview
 
@@ -8,28 +8,33 @@ Gaussian Labs builds fast, deterministic security tooling grounded in empirical 
 
 ## Core Tools (MIT Open Source)
 
+- **rls-check (`v0.5.2`)** — [https://www.gaussianlabs.dev/rls-check](https://www.gaussianlabs.dev/rls-check)
+  - In-memory Postgres and Supabase Row-Level Security verifier running inside embedded PGlite WASM with zero Docker and zero database credentials.
+  - Replays `supabase/migrations/*.sql`, seeds synthetic tenants, and runs live `SET LOCAL ROLE` CRUD probes across 13 SQL checks (`RLS-001`–`RLS-013`, including `RLS-013` vertical RBAC self-promotion) plus opt-in server-side AuthZ checks (`APP-001`–`APP-004` via `rls-check app`), `SAVEPOINT`-verified SQL fixes, baseline contracts, zero-cred metadata snapshots, and Ed25519-signed `gl-proof/v1` receipts (`keygen` / `prove` / `verify`).
+  - Free 1-click GitHub App (`https://github.com/apps/rls-check`) and stateless MCP connectors: 3 local stdio tools (`npx -y rls-check-cli mcp`) and 3 remote Streamable HTTP tools (`https://mcp.gaussianlabs.dev/mcp`). Public receipt verification keys: `https://mcp.gaussianlabs.dev/.well-known/gl-proof-keys.json`.
+  - Includes a Claude Code `PostToolUse` hook and SARIF v2.1.0 output.
+  - Run: `npx rls-check-cli`
 - **Piton (`v0.5.8`)** — [https://www.gaussianlabs.dev/piton](https://www.gaussianlabs.dev/piton)
   - Offline static scanner and split-hash MCP lockfile (`piton-cli`, 2 runtime dependencies: `pydantic` + `pyyaml`, zero cloud egress).
   - Detects vulnerable coding-agent GitHub Actions workflows (`AGENT_CI_*` rules), repo-open RCE hooks (`.claude/settings.json`, `.vscode/tasks.json`, `.mcp.json`, `.cursor/rules`), and overnight MCP tool drift (`structural_sha256` vs. `description_sha256` in `piton.lock`).
   - Exports OASIS SARIF v2.1.0 and compiles calibrated OTel traces into Claude Code, Cursor, AWS AgentCore Cedar, and Solo.io / Envoy CEL bundles.
   - Run: `uvx piton-cli scan --repo .`
-- **rls-check (`v0.4.3`)** — [https://www.gaussianlabs.dev/rls-check](https://www.gaussianlabs.dev/rls-check)
-  - In-memory Postgres and Supabase Row-Level Security verifier running inside embedded PGlite WASM with zero Docker and zero database credentials.
-  - Replays `supabase/migrations/*.sql`, seeds synthetic tenants, and runs live `SET LOCAL ROLE` CRUD probes across 12 checks (`RLS-001`–`RLS-012`), including `SAVEPOINT`-verified SQL fixes, baseline contracts, zero-cred metadata snapshots, a free 1-click GitHub App, and hosted/local MCP connectors.
-  - Includes a Claude Code `PostToolUse` hook and SARIF v2.1.0 output.
-  - Run: `npx rls-check-cli`
 - **piton-gateway (`v0.2.0`)** — [https://github.com/gaussian-labs/piton-gateway](https://github.com/gaussian-labs/piton-gateway)
   - Lightweight 7.6 MB single-binary Go reverse proxy for LLM spend caps, doom-loop circuit breaking, zero-data-retention log scrubbing, and secretless upstream key injection.
 
 ## Published Empirical Research
 
+- **58,171 Attack Probes Across 3,213 Supabase Repos (Dec 27, 2026):** [https://www.gaussianlabs.dev/research/supabase-rls-3213](https://www.gaussianlabs.dev/research/supabase-rls-3213) — 60.5% (1,234 / 2,041) of clean-replay repos shipped ≥1 CRITICAL RLS flaw.
 - **Auditing 750 Public Coding-Agent Workflows (Dec 16, 2026):** [https://www.gaussianlabs.dev/research/750-coding-agent-workflows](https://www.gaussianlabs.dev/research/750-coding-agent-workflows)
-- **A 1-Second Spellchecker for Supabase Security Rules (Dec 17, 2026):** [https://www.gaussianlabs.dev/research/supabase-rls-leaks](https://www.gaussianlabs.dev/research/supabase-rls-leaks)
 - **State of MCP & Coding-Agent Integrity (Nov 28, 2026):** [https://www.gaussianlabs.dev/research/state-of-mcp-2026](https://www.gaussianlabs.dev/research/state-of-mcp-2026)
+- **Sample 48-Hour Audit Report:** [https://www.gaussianlabs.dev/sample-audit](https://www.gaussianlabs.dev/sample-audit)
 
-## Founder & Contact
+## Trust, Legal & Contact
 
+- **Security & Disclosure:** [https://www.gaussianlabs.dev/security](https://www.gaussianlabs.dev/security) · [/.well-known/security.txt](https://www.gaussianlabs.dev/.well-known/security.txt)
+- **Privacy Policy:** [https://www.gaussianlabs.dev/privacy](https://www.gaussianlabs.dev/privacy)
+- **Terms of Use:** [https://www.gaussianlabs.dev/terms](https://www.gaussianlabs.dev/terms)
 - **Founder:** Bright Onwe — [https://www.gaussianlabs.dev/about](https://www.gaussianlabs.dev/about)
+- **Contact:** [https://www.gaussianlabs.dev/contact](https://www.gaussianlabs.dev/contact) · [bright@gaussianlabs.dev](mailto:bright@gaussianlabs.dev)
 - **GitHub:** [https://github.com/gaussian-labs](https://github.com/gaussian-labs)
 - **X:** [https://x.com/bladeofshanghai](https://x.com/bladeofshanghai)
-- **Email:** [bright@gaussianlabs.dev](mailto:bright@gaussianlabs.dev)

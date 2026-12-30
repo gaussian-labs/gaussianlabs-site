@@ -92,13 +92,22 @@
           </article>
 
           <article class="card">
-            <div class="card-tag">CI Regression Gate</div>
-            <h3>Wired into your repo</h3>
+            <div class="card-tag">Medium &middot; APP-003</div>
+            <h3>Server auth using <code>getSession()</code> without <code>getUser()</code></h3>
             <p>
-              Final PR adds <code>rls-check-cli</code> and <code>piton-cli</code> checks on every pull request so future migrations or workflow edits cannot silently re-open these paths.
+              <strong>Repro:</strong> <code>app/api/invoices/route.ts</code> reads the cookie session via <code>supabase.auth.getSession()</code> without server-side JWT verification.<br>
+              <strong>Fix:</strong> Switched route guards to <code>supabase.auth.getUser()</code> so forged or revoked session cookies are rejected before querying Postgres.
             </p>
           </article>
         </div>
+
+        <article class="card mt-2">
+          <div class="card-tag">CI Regression Gate</div>
+          <h3>Wired into your repo</h3>
+          <p>
+            Final PR adds <code>rls-check-cli</code> (with <code>RLS-001</code>&ndash;<code>RLS-013</code>, <code>APP-001</code>&ndash;<code>APP-004</code>, and signed <code>gl-proof/v1</code> receipts) plus <code>piton-cli</code> checks on every pull request so future migrations or workflow edits cannot silently re-open these paths.
+          </p>
+        </article>
 
         <div class="cta-row mt-2">
           <a class="btn btn-ink btn-lg" href="mailto:bright@gaussianlabs.dev?subject=48-Hour%20Security%20Audit%20(%241%2C000)&amp;body=Hi%20Bright%2C%0A%0ARepo%20%2F%20stack%20(Supabase%2C%20GitHub%20Actions%2C%20both)%3A%20%0ATarget%20week%3A%20%0AMutual%20NDA%20needed%3F%20%0A">Request $1,000 Audit</a>
@@ -112,7 +121,7 @@
     <div class="container">
       <div class="footer-bottom">
         <span>&copy; 2026 Bright Onwe &middot; Gaussian Labs &middot; MIT Open Source</span>
-        <span><a href="mailto:bright@gaussianlabs.dev">bright@gaussianlabs.dev</a></span>
+        <span><a href="/security">Security</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a> &middot; <a href="/contact">Contact</a></span>
       </div>
     </div>
   </footer>

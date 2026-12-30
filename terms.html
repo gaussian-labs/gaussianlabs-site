@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Use — Gaussian Labs</title>
+  <meta name="description" content="Terms of use for Gaussian Labs open-source tools, hosted rls-check services, and flat-fee security audits.">
+  <link rel="canonical" href="https://www.gaussianlabs.dev/terms">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="site-logo" href="/">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 24.5C9.5 24.5 11.5 7.5 16 7.5C20.5 7.5 22.5 24.5 28 24.5" stroke="#fb923c" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="16" y1="5" x2="16" y2="27" stroke="rgba(255,255,255,0.22)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span>Gaussian Labs</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <span>Menu</span>
+        </button>
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="/piton">Piton</a></li>
+          <li><a href="/rls-check">rls-check</a></li>
+          <li><a href="/#services">Services</a></li>
+          <li><a href="/#research">Research</a></li>
+          <li><a href="/about">About</a></li>
+          <li class="nav-cta-item"><a class="nav-cta" href="https://github.com/gaussian-labs" target="_blank" rel="noopener">GitHub</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-header">
+          <div class="eyebrow">Terms of Use &middot; Updated Dec 2026</div>
+          <h1>Terms</h1>
+          <p class="lead">
+            Gaussian Labs open-source projects are licensed under the MIT License. Hosted endpoints and services are provided on a best-effort basis with clear boundaries.
+          </p>
+        </div>
+
+        <article class="card">
+          <div class="card-tag">1. Open-Source Software</div>
+          <h3>MIT License</h3>
+          <p>
+            <code>rls-check</code>, <code>piton</code>, and <code>piton-gateway</code> are provided &ldquo;as is&rdquo; under the MIT License without warranty of any kind. Always review generated SQL patches and test changes against your staging environment before applying to production.
+          </p>
+        </article>
+
+        <article class="card mt-2">
+          <div class="card-tag">2. Hosted Services</div>
+          <h3>Acceptable Use &amp; Rate Limits</h3>
+          <p>
+            The free <code>rls-check</code> GitHub App and public MCP endpoint (<code>https://mcp.gaussianlabs.dev/mcp</code>) are rate-limited to protect shared infrastructure. Do not send production secrets, personal data, or abusive traffic volumes to public endpoints.
+          </p>
+        </article>
+
+        <article class="card mt-2">
+          <div class="card-tag">3. Security Verification Disclaimer</div>
+          <h3>Not a Substitute for Full Penetration Testing</h3>
+          <p>
+            Automated checks catch verified classes of RLS, AuthZ, CI, and MCP configuration flaws, including explicit <code>INCONCLUSIVE</code> states when migration replay is incomplete. Passing a scan does not guarantee the absence of all security vulnerabilities.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>&copy; 2026 Bright Onwe &middot; Gaussian Labs &middot; MIT Open Source</span>
+        <span><a href="/security">Security</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/contact">Contact</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
