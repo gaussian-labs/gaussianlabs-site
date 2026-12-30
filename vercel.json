@@ -23,6 +23,28 @@
       ],
       "destination": "https://www.gaussianlabs.dev/:path",
       "permanent": true
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pitonsec.tech"
+        }
+      ],
+      "destination": "https://www.gaussianlabs.dev/piton",
+      "permanent": true
+    },
+    {
+      "source": "/:path(.+)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.pitonsec.tech"
+        }
+      ],
+      "destination": "https://www.gaussianlabs.dev/:path",
+      "permanent": true
     }
   ],
   "headers": [
